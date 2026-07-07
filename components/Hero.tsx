@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import LogoMark, { type LogoState } from "./LogoMark";
+import ScrollTilt from "./ScrollTilt";
 import { Eyebrow } from "./Reveal";
 
 export default function Hero() {
@@ -36,19 +37,20 @@ export default function Hero() {
             className="mt-5 font-sora text-4xl font-extrabold leading-[1.12] tracking-tight sm:text-5xl lg:text-[56px]"
             {...fade(0.2)}
           >
-            La mayoría de las clínicas no tiene un problema de medicina. Tiene un problema de
-            previsibilidad.
+            La mayoría de las clínicas no tiene un problema de medicina. Tiene un sistema incapaz
+            de generar pacientes de forma predecible.
           </motion.h1>
           <motion.p className="mt-6 text-lg leading-relaxed text-navy/80" {...fade(0.35)}>
-            Hay meses donde la agenda está llena. Y meses donde el teléfono deja de sonar y nadie
-            sabe por qué. No necesitas publicar más: necesitas construir un sistema comercial.
+            Hay meses en los que la agenda está llena. Y meses en los que el teléfono deja de sonar
+            sin una explicación clara. Descubre cómo construir un sistema comercial que genere
+            pacientes de forma predecible, sin depender únicamente del voz a voz.
           </motion.p>
           <motion.div className="mt-9 flex flex-wrap items-center gap-5" {...fade(0.5)}>
             <a
-              href="#clase"
+              href="#comunidad"
               className="rounded-lg bg-terracotaDeep px-6 py-3.5 font-sora text-base font-bold text-white transition-colors hover:bg-[#7d3f18]"
             >
-              Quiero mi cupo en la clase gratuita
+              Descubrir cómo
             </a>
             <a
               href="#metodo"
@@ -60,14 +62,17 @@ export default function Hero() {
         </div>
 
         <div className="order-1 flex justify-center lg:order-2">
-          {/* Espacio reservado (h/w fijos) para evitar CLS durante la animación */}
-          <LogoMark
-            state={logoState}
-            initialState="hidden"
-            pulse
-            className="h-[260px] w-[260px] sm:h-[320px] sm:w-[320px] lg:h-[380px] lg:w-[380px]"
-            label="Isotipo GrowVet — del caos al sistema"
-          />
+          {/* Espacio reservado (h/w fijos) para evitar CLS durante la animación.
+              ScrollTilt: el sistema se inclina con el scroll y vuelve a asentarse. */}
+          <ScrollTilt maxTilt={14}>
+            <LogoMark
+              state={logoState}
+              initialState="hidden"
+              pulse
+              className="h-[260px] w-[260px] sm:h-[320px] sm:w-[320px] lg:h-[380px] lg:w-[380px]"
+              label="Isotipo GrowVet — del caos al sistema"
+            />
+          </ScrollTilt>
         </div>
       </div>
     </section>

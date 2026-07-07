@@ -9,23 +9,38 @@ export default function Autoridad() {
             <Reveal>
               <Eyebrow>La diferencia</Eyebrow>
               <h2 className="mt-4 font-sora text-3xl font-bold sm:text-4xl">
-                Ingeniería comercial diseñada por un médico veterinario
+                GrowVet no nació en una agencia. Nació dentro de una clínica.
               </h2>
             </Reveal>
             <Reveal delay={0.1}>
               <p className="mt-6 text-lg leading-relaxed text-navy/85">
-                GrowVet está fundada por un MVZ que ha estado en los dos lados: en la consulta y
-                detrás del sistema comercial de clínicas en Latinoamérica. Por eso no hablamos de
-                'marketing para cualquier negocio' — hablamos del negocio veterinario, con sus
-                tiempos, sus tutores y su realidad.
+                Durante años pensé que el problema era conseguir más pacientes.
+              </p>
+              <p className="mt-4 text-lg leading-relaxed text-navy/85">
+                Hasta que entendí que el verdadero problema era otro: la mayoría de las clínicas
+                nunca construye un sistema para crecer de forma predecible.
+              </p>
+              <p className="mt-4 text-lg leading-relaxed text-navy/85">
+                Por eso GrowVet no enseña marketing para cualquier negocio.
+              </p>
+              <p className="mt-4 text-lg leading-relaxed text-navy/85">
+                Diseña ingeniería comercial para clínicas veterinarias, creada por alguien que ha
+                vivido la profesión desde dentro y ha dedicado los últimos años a estudiar cómo
+                hacer que una clínica deje de depender de la suerte.
               </p>
             </Reveal>
             <Reveal delay={0.2}>
               <p className="mt-10 font-mono text-3xl font-medium tracking-tight sm:text-4xl">
-                +190.000 profesionales
+                +500 profesionales impactados
               </p>
-              <p className="mt-2 text-sm text-navy/70">
-                en la comunidad Medicina Veterinaria Aplicada
+              <p className="mt-3 text-base text-navy/75">
+                Soy el veterinario que decidió estudiar el crecimiento de las clínicas con la misma
+                profundidad con la que estudió medicina.
+              </p>
+            </Reveal>
+            <Reveal delay={0.3}>
+              <p className="mt-8 font-sora text-xl font-bold leading-snug">
+                Porque una clínica debería depender de un sistema, no de la suerte.
               </p>
             </Reveal>
           </div>

@@ -25,6 +25,6 @@ npm start        # servir el build
 
 ## Pendientes de conexión
 
-- CTA "Reservar mi cupo gratis" → enlazar a la landing del webinar (`components/CTA.tsx`).
+- CTA "Unirme a la comunidad de WhatsApp" → enlazar al grupo/canal real (`components/CTA.tsx`).
 - Foto real en clínica (ratio 4:5) → reemplazar placeholder en `components/Autoridad.tsx`.
 - Enlace de WhatsApp Business → `components/Footer.tsx`.

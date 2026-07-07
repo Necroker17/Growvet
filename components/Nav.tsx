@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import LogoMark from "./LogoMark";
+import ScrollTilt from "./ScrollTilt";
 
 const LINKS = [
   { href: "#manifiesto", label: "Manifiesto" },
@@ -32,7 +33,10 @@ export default function Nav() {
         className="mx-auto flex h-16 max-w-content items-center justify-between gap-4 px-5 sm:px-8"
       >
         <a href="#inicio" className="flex items-center gap-2.5" aria-label="GrowVet — inicio">
-          <LogoMark state="orbital" className="h-8 w-8" label="Isotipo GrowVet" />
+          {/* El isotipo responde al scroll también en la barra: se inclina y se asienta */}
+          <ScrollTilt maxTilt={10}>
+            <LogoMark state="orbital" className="h-8 w-8" label="Isotipo GrowVet" />
+          </ScrollTilt>
           <span className="font-sora text-lg font-extrabold leading-none">
             <span className="text-navy">GROW</span>
             <span className="text-sageDeep">VET</span>
@@ -52,10 +56,10 @@ export default function Nav() {
         </div>
 
         <a
-          href="#clase"
+          href="#comunidad"
           className="rounded-lg bg-terracotaDeep px-4 py-2.5 font-sora text-sm font-bold text-white transition-colors hover:bg-[#7d3f18]"
         >
-          Reservar cupo a la clase
+          Únete a la comunidad
         </a>
       </nav>
     </header>
