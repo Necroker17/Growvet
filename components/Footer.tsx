@@ -39,8 +39,12 @@ export default function Footer() {
                 </a>
               </li>
               <li>
-                {/* TODO: reemplazar por el enlace real de WhatsApp Business */}
-                <a href="#" className="transition-colors hover:text-white">
+                <a
+                  href="https://wa.me/message/5CXC7KDNNWXPF1"
+                  className="transition-colors hover:text-white"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
                   WhatsApp
                 </a>
               </li>

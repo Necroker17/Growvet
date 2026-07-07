@@ -7,6 +7,7 @@ import Metodo from "@/components/Metodo";
 import Autoridad from "@/components/Autoridad";
 import CTA from "@/components/CTA";
 import Footer from "@/components/Footer";
+import WhatsAppFloat from "@/components/WhatsAppFloat";
 
 export default function Home() {
   return (
@@ -22,6 +23,7 @@ export default function Home() {
         <CTA />
       </main>
       <Footer />
+      <WhatsAppFloat />
     </>
   );
 }

@@ -29,12 +29,14 @@ const ESCALERA = ["Clínica Reactiva", "Clínica Visible", "Clínica Predecible"
 export default function Metodo() {
   const reduced = useReducedMotion();
   const logoRef = useRef<HTMLDivElement>(null);
-  // La transformación A→B ocurre una sola vez, al entrar en viewport (threshold 0.5)
-  const inView = useInView(logoRef, { once: true, amount: 0.5 });
+  // La transformación A→B se repite con el scroll: al entrar en viewport el
+  // sistema se organiza (Estado B); al salir vuelve a la órbita (Estado A),
+  // así la animación se re-ejecuta al subir y bajar por la página.
+  const inView = useInView(logoRef, { amount: 0.5 });
   const [logoState, setLogoState] = useState<LogoState>("orbital");
 
   useEffect(() => {
-    if (inView) setLogoState("modular");
+    setLogoState(inView ? "modular" : "orbital");
   }, [inView]);
 
   const fase = (i: number) =>

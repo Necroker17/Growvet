@@ -23,12 +23,13 @@ export default function CTA() {
             que el resto.
           </p>
           <p className="mx-auto mt-6 max-w-xl text-sm text-navy/70">
-            Exclusiva para veterinarios dueños, socios y gerentes de clínicas veterinarias. Si eres
-            estudiante o auxiliar, no dejes pasar esta oportunidad.
+            Exclusiva para Médicos Veterinarios dueños, socios y gerentes de clínicas veterinarias.
+            Si eres estudiante o auxiliar, no dejes pasar esta oportunidad.
           </p>
-          {/* TODO: conectar este CTA al enlace real de la comunidad de WhatsApp */}
           <a
-            href="#"
+            href="https://api.whatsapp.com/send?phone=573173936755&text=Hola%2C%20quiero%20unirme%20a%20la%20comunidad"
+            target="_blank"
+            rel="noopener noreferrer"
             className="mt-10 inline-block rounded-lg bg-terracotaDeep px-8 py-4 font-sora text-lg font-bold text-white transition-colors hover:bg-[#7d3f18]"
           >
             Unirme a la comunidad de WhatsApp

@@ -1,20 +1,25 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import { motion, useInView, useReducedMotion } from "framer-motion";
 import LogoMark, { type LogoState } from "./LogoMark";
-import ScrollTilt from "./ScrollTilt";
 import { Eyebrow } from "./Reveal";
 
 export default function Hero() {
   const reduced = useReducedMotion();
-  // Firma de movimiento: del caos al sistema — se ejecuta UNA vez al cargar.
+  // Firma de movimiento: del caos al sistema. Se re-ejecuta cada vez que el
+  // logo vuelve a entrar en pantalla (al bajar se dispersa, al subir se arma).
+  const logoWrapRef = useRef<HTMLDivElement>(null);
+  const logoInView = useInView(logoWrapRef, { amount: 0.35 });
   const [logoState, setLogoState] = useState<LogoState>("chaos");
 
   useEffect(() => {
-    const t = setTimeout(() => setLogoState("orbital"), 400);
-    return () => clearTimeout(t);
-  }, []);
+    if (logoInView) {
+      const t = setTimeout(() => setLogoState("orbital"), 400);
+      return () => clearTimeout(t);
+    }
+    setLogoState("chaos");
+  }, [logoInView]);
 
   const fade = (delay: number) =>
     reduced
@@ -61,18 +66,15 @@ export default function Hero() {
           </motion.div>
         </div>
 
-        <div className="order-1 flex justify-center lg:order-2">
-          {/* Espacio reservado (h/w fijos) para evitar CLS durante la animación.
-              ScrollTilt: el sistema se inclina con el scroll y vuelve a asentarse. */}
-          <ScrollTilt maxTilt={14}>
-            <LogoMark
-              state={logoState}
-              initialState="hidden"
-              pulse
-              className="h-[260px] w-[260px] sm:h-[320px] sm:w-[320px] lg:h-[380px] lg:w-[380px]"
-              label="Isotipo GrowVet — del caos al sistema"
-            />
-          </ScrollTilt>
+        <div ref={logoWrapRef} className="order-1 flex justify-center lg:order-2">
+          {/* Espacio reservado (h/w fijos) para evitar CLS durante la animación */}
+          <LogoMark
+            state={logoState}
+            initialState="hidden"
+            pulse
+            className="h-[260px] w-[260px] sm:h-[320px] sm:w-[320px] lg:h-[380px] lg:w-[380px]"
+            label="Isotipo GrowVet — del caos al sistema"
+          />
         </div>
       </div>
     </section>
