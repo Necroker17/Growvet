@@ -1,8 +1,10 @@
+import { WHATSAPP_URL } from "@/lib/links";
+
 /** Botón flotante de WhatsApp: circular en reposo, se expande al hover/focus. */
 export default function WhatsAppFloat() {
   return (
     <a
-      href="https://wa.me/message/5CXC7KDNNWXPF1"
+      href={WHATSAPP_URL}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Escríbenos por WhatsApp"

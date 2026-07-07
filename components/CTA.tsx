@@ -1,3 +1,5 @@
+import { WHATSAPP_URL } from "@/lib/links";
+
 export default function CTA() {
   return (
     <section id="comunidad" className="relative py-24 sm:py-32">
@@ -27,7 +29,7 @@ export default function CTA() {
             Si eres estudiante o auxiliar, no dejes pasar esta oportunidad.
           </p>
           <a
-            href="https://api.whatsapp.com/send?phone=573173936755&text=Hola%2C%20quiero%20unirme%20a%20la%20comunidad"
+            href={WHATSAPP_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="mt-10 inline-block rounded-lg bg-terracotaDeep px-8 py-4 font-sora text-lg font-bold text-white transition-colors hover:bg-[#7d3f18]"

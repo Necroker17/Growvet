@@ -1,4 +1,5 @@
 import { LogoMinimal } from "./LogoMark";
+import { WHATSAPP_URL } from "@/lib/links";
 
 export default function Footer() {
   return (
@@ -40,7 +41,7 @@ export default function Footer() {
               </li>
               <li>
                 <a
-                  href="https://wa.me/message/5CXC7KDNNWXPF1"
+                  href={WHATSAPP_URL}
                   className="transition-colors hover:text-white"
                   rel="noopener noreferrer"
                   target="_blank"
