@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GrowVet — Estrategia de Validación de Lanzamiento</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#15324A; --paper:#F4F7F5; --sage:#5E8B7E; --terracota:#E08A4B;
+    --sage-deep:#47695D; --terracota-deep:#9C4F1F;
+    --navy-soft: rgba(21,50,74,0.06);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0; background:var(--paper); color:var(--navy);
+    font-family:'Plus Jakarta Sans', sans-serif; line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:900px;margin:0 auto;padding:56px 22px 90px;}
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace; font-size:12px; letter-spacing:0.14em;
+    text-transform:uppercase; color:var(--sage-deep); margin-bottom:16px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{content:'';width:24px;height:1px;background:var(--sage);display:inline-block;}
+  h1{
+    font-family:'Sora', sans-serif; font-weight:800; font-size:clamp(30px,4.5vw,44px);
+    line-height:1.15; margin:0 0 14px; letter-spacing:-0.01em;
+  }
+  .subtitle{font-size:16px;max-width:640px;color:rgba(21,50,74,0.78);margin:0 0 8px;}
+  .kpi-line{
+    font-family:'IBM Plex Mono', monospace; font-size:13px; color:var(--terracota-deep);
+    margin:18px 0 0;
+  }
+
+  section{margin-top:72px;}
+  .section-tag{
+    font-family:'IBM Plex Mono', monospace; font-size:12px; letter-spacing:0.1em;
+    text-transform:uppercase; color:var(--terracota-deep); margin-bottom:10px; display:block;
+  }
+  h2{font-family:'Sora', sans-serif;font-weight:700;font-size:26px;margin:0 0 10px;}
+  h3{font-family:'Sora', sans-serif;font-weight:700;font-size:18px;margin:0 0 10px;}
+  .section-intro{color:rgba(21,50,74,0.72);font-size:15px;max-width:640px;margin:0 0 24px;}
+
+  .insight{
+    background:#fff; border-left:3px solid var(--terracota); border-radius:0 8px 8px 0;
+    padding:22px 24px; margin:24px 0;
+  }
+  .insight p{margin:0 0 10px;font-size:15px;}
+  .insight p:last-child{margin:0;}
+  .insight .big{font-family:'Sora', sans-serif;font-weight:700;font-size:17px;}
+
+  .tri-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0;}
+  @media (max-width:680px){.tri-grid{grid-template-columns:1fr;}}
+  .tri{background:#fff;border:1px solid rgba(21,50,74,0.1);border-radius:8px;padding:18px;}
+  .tri .lvl{font-family:'IBM Plex Mono', monospace;font-size:10.5px;letter-spacing:0.06em;text-transform:uppercase;color:var(--sage-deep);display:block;margin-bottom:8px;}
+  .tri .name{font-family:'Sora', sans-serif;font-weight:700;font-size:16px;margin:0 0 8px;}
+  .tri p{margin:0;font-size:13px;color:rgba(21,50,74,0.78);}
+  .tri.hero-tri{border:2px solid var(--terracota-deep);}
+
+  table{width:100%;border-collapse:collapse;background:#fff;border:1px solid rgba(21,50,74,0.1);border-radius:8px;overflow:hidden;font-size:13.5px;}
+  th{
+    font-family:'IBM Plex Mono', monospace;font-size:11px;letter-spacing:0.05em;text-transform:uppercase;
+    text-align:left;padding:12px 14px;background:var(--navy);color:#fff;font-weight:500;
+  }
+  td{padding:12px 14px;border-top:1px solid rgba(21,50,74,0.08);vertical-align:top;color:rgba(21,50,74,0.85);}
+  td b{color:var(--navy);}
+  .table-scroll{overflow-x:auto;margin:16px 0;}
+
+  .cluster{background:#fff;border:1px solid rgba(21,50,74,0.1);border-radius:8px;padding:22px 24px;margin:14px 0;}
+  .cluster-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:4px;}
+  .cluster-code{font-family:'IBM Plex Mono', monospace;font-size:11px;color:var(--sage-deep);}
+  .cluster .rol{font-family:'IBM Plex Mono', monospace;font-size:11px;color:var(--terracota-deep);text-transform:uppercase;letter-spacing:0.05em;}
+  .cluster h3{margin-bottom:6px;}
+  .cluster .idea{font-size:14px;color:rgba(21,50,74,0.75);font-style:italic;margin:0 0 14px;}
+  .subtemas{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;}
+  @media (max-width:640px){.subtemas{grid-template-columns:1fr;}}
+  .subtema{background:var(--paper);border-radius:6px;padding:12px 14px;font-size:13px;}
+  .subtema b{font-family:'IBM Plex Mono', monospace;font-weight:500;font-size:10.5px;text-transform:uppercase;letter-spacing:0.04em;color:var(--sage-deep);display:block;margin-bottom:4px;}
+
+  .hookline{padding:10px 0;border-top:1px dashed rgba(21,50,74,0.15);font-size:14px;}
+  .hookline:first-of-type{border-top:none;}
+  .hookline .pp{font-family:'IBM Plex Mono', monospace;font-size:10px;text-transform:uppercase;letter-spacing:0.05em;color:#fff;background:var(--sage-deep);padding:2px 7px;border-radius:3px;margin-right:8px;white-space:nowrap;}
+
+  .week{border-top:2px solid var(--navy);padding-top:24px;margin-top:36px;}
+  .week-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:10px;margin-bottom:6px;}
+  .week-num{font-family:'IBM Plex Mono', monospace;font-size:12px;color:var(--sage-deep);text-transform:uppercase;letter-spacing:0.08em;}
+  .acto{font-family:'IBM Plex Mono', monospace;font-size:12px;color:var(--terracota-deep);text-transform:uppercase;letter-spacing:0.08em;}
+  .shift{
+    display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+    font-size:14.5px; margin:10px 0 18px;
+  }
+  .old-belief{color:rgba(21,50,74,0.65);text-decoration:line-through;text-decoration-color:rgba(21,50,74,0.4);}
+  .new-belief{color:var(--navy);font-weight:600;background:rgba(94,139,126,0.14);padding:2px 8px;border-radius:3px;}
+  .accounts{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  @media (max-width:680px){.accounts{grid-template-columns:1fr;}}
+  .account{background:#fff;border:1px solid rgba(21,50,74,0.1);border-radius:8px;padding:18px 20px;}
+  .account.amp{border-top:3px solid var(--sage);}
+  .account.auth{border-top:3px solid var(--navy);}
+  .account .handle{font-family:'IBM Plex Mono', monospace;font-size:12px;font-weight:500;margin-bottom:2px;}
+  .account .role{font-size:11px;color:rgba(21,50,74,0.6);text-transform:uppercase;letter-spacing:0.05em;font-family:'IBM Plex Mono', monospace;margin-bottom:12px;display:block;}
+  .account ul{margin:0;padding-left:16px;font-size:13.5px;color:rgba(21,50,74,0.85);}
+  .account li{margin-bottom:7px;}
+
+  .carousel{background:var(--navy);border-radius:10px;padding:24px;margin:18px 0;color:#fff;}
+  .carousel .c-tag{font-family:'IBM Plex Mono', monospace;font-size:10.5px;letter-spacing:0.08em;text-transform:uppercase;color:#F4B183;display:block;margin-bottom:6px;}
+  .carousel h4{font-family:'Sora', sans-serif;font-weight:700;font-size:17px;margin:0 0 16px;color:#fff;}
+  .slide{display:grid;grid-template-columns:34px 1fr;gap:12px;padding:9px 0;border-top:1px solid rgba(255,255,255,0.12);font-size:13.5px;}
+  .slide:first-of-type{border-top:none;}
+  .slide .n{font-family:'IBM Plex Mono', monospace;color:#F4B183;font-size:12px;}
+  .slide p{margin:0;color:rgba(255,255,255,0.92);}
+
+  .stories{background:#fff;border:1px solid rgba(21,50,74,0.1);border-radius:8px;padding:18px 20px;margin:14px 0;}
+  .stories .s-tag{font-family:'IBM Plex Mono', monospace;font-size:10.5px;letter-spacing:0.06em;text-transform:uppercase;color:var(--sage-deep);display:block;margin-bottom:10px;}
+  .story-slot{padding:10px 0;border-top:1px dashed rgba(21,50,74,0.15);font-size:13.5px;}
+  .story-slot:first-of-type{border-top:none;}
+  .story-slot b{font-family:'Sora', sans-serif;font-size:13px;}
+  .story-slot p{margin:4px 0 0;color:rgba(21,50,74,0.78);font-style:italic;}
+
+  .kpi-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:18px 0;}
+  @media (max-width:600px){.kpi-grid{grid-template-columns:1fr;}}
+  .kpi{background:#fff;border:1px solid rgba(21,50,74,0.1);border-radius:8px;padding:16px 18px;font-size:13.5px;}
+  .kpi b{font-family:'Sora', sans-serif;display:block;margin-bottom:6px;font-size:14px;}
+  .kpi .how{font-family:'IBM Plex Mono', monospace;font-size:11px;color:var(--sage-deep);display:block;margin-top:8px;}
+
+  .landing-section{background:#fff;border:1px solid rgba(21,50,74,0.1);border-radius:8px;padding:22px 24px;margin:14px 0;}
+  .ls-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;margin-bottom:4px;}
+  .ls-num{font-family:'IBM Plex Mono', monospace;font-size:11px;color:var(--sage-deep);}
+  .ls-goal{font-family:'IBM Plex Mono', monospace;font-size:11px;color:var(--terracota-deep);text-transform:uppercase;letter-spacing:0.04em;}
+  .copyblock{
+    background:var(--paper); border-radius:6px; padding:16px 18px; margin-top:12px;
+    font-size:14px;
+  }
+  .copyblock .cb-label{font-family:'IBM Plex Mono', monospace;font-size:10px;text-transform:uppercase;letter-spacing:0.06em;color:var(--sage-deep);display:block;margin-bottom:6px;}
+  .copyblock p{margin:0 0 10px;}
+  .copyblock p:last-child{margin:0;}
+  .copyblock .h{font-family:'Sora', sans-serif;font-weight:700;font-size:17px;}
+  .copyblock .cta-btn{
+    display:inline-block;background:var(--terracota-deep);color:#fff;font-family:'Sora', sans-serif;
+    font-weight:700;font-size:14px;padding:10px 22px;border-radius:6px;margin-top:4px;
+  }
+  .note{font-size:12.5px;color:var(--terracota-deep);font-family:'IBM Plex Mono', monospace;margin-top:10px;}
+
+  .decision{
+    border:2px dashed var(--terracota-deep); border-radius:8px; padding:20px 22px;
+    background:rgba(224,138,75,0.05); margin:24px 0;
+  }
+  .decision h3{margin-bottom:8px;}
+  .decision p{margin:0 0 8px;font-size:14px;}
+
+  footer{
+    margin-top:84px; padding-top:28px; border-top:1px solid rgba(21,50,74,0.12);
+    font-size:13.5px; color:rgba(21,50,74,0.65);
+  }
+  footer .steps{
+    font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--navy);
+    margin-top:12px; display:flex; flex-wrap:wrap; gap:8px;
+  }
+  footer .steps span{background:var(--navy-soft);padding:5px 10px;border-radius:3px;}
+  footer .steps span.done{background:var(--sage-deep);color:#fff;}
+  footer .steps span.now{background:var(--terracota-deep);color:#fff;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="eyebrow">GrowVet — Campaña de Lanzamiento Narrativa</div>
+  <h1>Estrategia de Validación</h1>
+  <p class="subtitle">Ingeniería Narrativa para instalar la categoría "Ingeniería Comercial Veterinaria" en el mercado — antes de vender nada.</p>
+  <p class="kpi-line">KPI central → que el mercado empiece a repetir nuestro lenguaje</p>
+
+  <!-- ============ PARTE 1: ANALISIS NARRATIVO ============ -->
+  <section id="analisis">
+    <span class="section-tag">Parte I — Análisis narrativo</span>
+    <h2>El enemigo estaba hablando en diagnóstico</h2>
+    <p class="section-intro">Tu objeción a "Crecimiento Accidental" es correcta, y la razón es algo que tú ya conoces mejor que nadie por tu formación clínica:</p>
+
+    <div class="insight">
+      <p class="big">Ningún tutor llega a tu clínica diciendo "mi perro tiene leishmaniasis". Llega diciendo "mi perro no come".</p>
+      <p>El paciente habla en <b>síntomas</b>. El médico traduce a <b>diagnósticos</b>. "Crecimiento Accidental" es un diagnóstico: preciso, útil dentro del método, pero nadie se despierta a las 3 a.m. preocupado por su "crecimiento accidental". Se despierta preocupado porque <b>el teléfono dejó de sonar y no sabe por qué</b>.</p>
+      <p>El error no es el término — es la capa donde lo estábamos usando. El contenido público debe hablar en síntoma. El método habla en diagnóstico.</p>
+    </div>
+
+    <h3>La arquitectura de tres capas</h3>
+    <div class="tri-grid">
+      <div class="tri hero-tri">
+        <span class="lvl">Capa 1 · El síntoma (lo que duele)</span>
+        <p class="name">El Mes Fantasma</p>
+        <p>Ese mes donde la agenda se vacía y nadie en la clínica puede explicar qué cambió. Toda clínica lo ha vivido. Es la puerta de entrada de todo el contenido: la escena que hace decir "eso me pasa".</p>
+      </div>
+      <div class="tri hero-tri">
+        <span class="lvl">Capa 2 · El enemigo (contra qué luchamos)</span>
+        <p class="name">La Ruleta del Voz a Voz</p>
+        <p>Jugar la facturación de la clínica a un mecanismo que no se controla. No ataca al voz a voz (es sagrado para el gremio) — ataca <b>depender</b> de él. "El voz a voz es un premio, no una estrategia."</p>
+      </div>
+      <div class="tri">
+        <span class="lvl">Capa 3 · El diagnóstico (el método)</span>
+        <p class="name">Crecimiento Accidental</p>
+        <p>Se conserva como GV-01 del Diccionario. Es el término técnico que el alumno aprende <b>dentro</b> del webinar y el programa — el momento "ah, esto tiene nombre" que da autoridad al método.</p>
+      </div>
+    </div>
+
+    <p class="section-intro">Por qué "La Ruleta del Voz a Voz" funciona como enemigo público: (1) es una <b>imagen</b>, no un concepto — se puede dibujar, animar, meter en un carrusel; (2) no culpa al veterinario — culpa al mecanismo, lo que nos pone en el mismo equipo; (3) reencuadra sin insultar lo que el gremio más valora: el voz a voz sigue siendo bueno, lo peligroso es que sea el único motor; (4) el antídoto natural de una ruleta es un <b>sistema</b> — la solución queda implícita en el nombre del enemigo.</p>
+
+    <div class="decision">
+      <h3>⚑ Decisión pendiente (tuya)</h3>
+      <p><b>Recomendación:</b> Enemigo público = <b>La Ruleta del Voz a Voz</b> · Síntoma bandera = <b>El Mes Fantasma</b> · "Crecimiento Accidental" permanece como diagnóstico técnico GV-01.</p>
+      <p><b>Alternativas evaluadas:</b> "La Clínica Rehén" (emocional pero puede sonar acusatorio), "Facturar a Ciegas" (correcto pero menos visual), "La Lotería Comercial" (similar a Ruleta, menos elegante).</p>
+      <p>Si confirmas, "El Mes Fantasma" y "La Ruleta del Voz a Voz" entran al Diccionario como GV-13 y GV-14 — y toda la parrilla y la landing de abajo ya están escritas con este lenguaje.</p>
+    </div>
+  </section>
+
+  <!-- ============ PARTE 2: AUDIENCIA ============ -->
+  <section id="audiencia">
+    <span class="section-tag">Parte II — Audiencia (JTBD + Insights)</span>
+    <h2>A quién le hablamos</h2>
+    <p class="section-intro">Perfil decisor, no espectador. El contenido debe filtrar activamente: estudiantes y auxiliares son bienvenidos como amplificadores, pero el mensaje está calibrado para quien decide el presupuesto.</p>
+
+    <div class="table-scroll">
+    <table>
+      <tr><th>Perfil</th><th>Situación</th><th>Problema</th><th>Miedo</th><th>Motivación</th></tr>
+      <tr>
+        <td><b>P1 · Dueño/a de clínica establecida</b><br>(5–15 años, 3–10 empleados) — ICP principal</td>
+        <td>La clínica funciona y tiene reputación, pero la facturación oscila sin explicación. Él/ella sigue siendo el motor de todo.</td>
+        <td>No puede anticipar cómo será el próximo mes. Todo pasa por su presencia.</td>
+        <td>Que un mes malo se vuelva tendencia. Invertir en publicidad y "quemar" la plata. No poder soltar nunca la operación.</td>
+        <td>Previsibilidad, autonomía, poder delegar y crecer sin sacrificar la medicina.</td>
+      </tr>
+      <tr>
+        <td><b>P2 · Médico/a emprendedor reciente</b><br>(1–4 años de abrir su clínica)</td>
+        <td>Montó su clínica con esfuerzo. Vive el ciclo lleno/vacío con más ansiedad porque no tiene colchón.</td>
+        <td>Depende 90%+ del voz a voz y de su círculo. Publica en Instagram sin retorno claro.</td>
+        <td>Fracasar como negocio siendo buen médico. Endeudarse por decisiones comerciales a ciegas.</td>
+        <td>Construir bases sólidas desde temprano. "Hacerlo bien desde el principio."</td>
+      </tr>
+      <tr>
+        <td><b>P3 · Gerente/administrador</b><br>(clínica mediana o multi-sede) — secundario</td>
+        <td>Responde ante el dueño por resultados que no controla del todo.</td>
+        <td>No tiene procesos comerciales que mostrar ni métricas que defender.</td>
+        <td>Ser señalado por un trimestre malo sin herramientas para explicarlo.</td>
+        <td>Procesos, indicadores, lenguaje profesional para gestionar.</td>
+      </tr>
+    </table>
+    </div>
+
+    <div class="table-scroll">
+    <table>
+      <tr><th>JTBD</th><th>P1 — Dueño establecido</th></tr>
+      <tr><td><b>Funcional</b></td><td>Estabilizar el flujo de pacientes nuevos y el reagendamiento de los actuales.</td></tr>
+      <tr><td><b>Emocional</b></td><td>Dormir tranquilo sabiendo cómo viene el próximo mes. Dejar de sentir que el negocio es una apuesta.</td></tr>
+      <tr><td><b>Social</b></td><td>Ser visto por colegas y equipo como un empresario de la salud serio — no solo "el doctor que además administra".</td></tr>
+    </table>
+    </div>
+  </section>
+
+  <!-- ============ PARTE 3: TOPIC CLUSTERS ============ -->
+  <section id="clusters">
+    <span class="section-tag">Parte III — Topic Clusters</span>
+    <h2>Cuatro clusters, una sola narrativa</h2>
+    <p class="section-intro">Cada cluster corresponde a un nivel de la campaña (Despertar → Reencuadrar → Esperanza → Demostrar) y a un acto de la serie documental. Estructura de 4 sub-temas según la plantilla.</p>
+
+    <div class="cluster">
+      <div class="cluster-head"><h3>TC-01 · El Mes Fantasma</h3><span class="rol">Nivel 1 · Despertar · Acto: El Diagnóstico</span></div>
+      <p class="idea">Idea que instala: "Eso me pasa — y no es normal, aunque todos lo vivamos."</p>
+      <div class="subtemas">
+        <div class="subtema"><b>Producto / método</b>Señales de que tu próximo Mes Fantasma ya está en camino (checklist diagnóstico).</div>
+        <div class="subtema"><b>Contenido educativo</b>Anatomía de un Mes Fantasma: qué pasa realmente cuando "no pasa nada".</div>
+        <div class="subtema"><b>Orgánico / conversación</b>Encuestas e historias: "¿Tu clínica ya vivió su Mes Fantasma este año?"</div>
+        <div class="subtema"><b>Data</b>El dato incómodo: si no sabes por qué baja tu facturación, tampoco sabes por qué sube.</div>
+      </div>
+      <div style="margin-top:14px;">
+        <div class="hookline"><span class="pp">Failure Analysis</span>"Tu clínica facturó bien este mes. ¿Puedes explicar exactamente por qué?"</div>
+        <div class="hookline"><span class="pp">Information Gap</span>"La pregunta que le hago a todo dueño de clínica — y que casi ninguno puede responder."</div>
+        <div class="hookline"><span class="pp">Behavioral Insight</span>"Por qué tantos dueños de clínica revisan la agenda del lunes con un nudo en el estómago."</div>
+      </div>
+    </div>
+
+    <div class="cluster">
+      <div class="cluster-head"><h3>TC-02 · La Ruleta del Voz a Voz</h3><span class="rol">Nivel 2 · Reencuadrar · Acto: La Confrontación</span></div>
+      <p class="idea">Idea que instala: "El voz a voz es un premio, no una estrategia. Depender solo de él me hace vulnerable."</p>
+      <div class="subtemas">
+        <div class="subtema"><b>Producto / método</b>El Índice de Dependencia: el número que predice tu próximo trimestre (introduce GV-03).</div>
+        <div class="subtema"><b>Contenido educativo</b>Por qué el voz a voz es lo mejor Y lo más peligroso que tiene tu clínica.</div>
+        <div class="subtema"><b>Orgánico / conversación</b>Reto en historias: "calcula qué % de tus pacientes nuevos llegó solo por recomendación".</div>
+        <div class="subtema"><b>Data</b>Comparativa: clínica con 85% de dependencia vs. clínica con 40% — mismo tamaño, distinta fragilidad.</div>
+      </div>
+      <div style="margin-top:14px;">
+        <div class="hookline"><span class="pp">Contrarian Insight</span>"El voz a voz es lo mejor que tiene tu clínica. Y también lo más peligroso."</div>
+        <div class="hookline"><span class="pp">Contrarian Insight</span>"Todos te dicen 'publica más'. Nadie te dice qué hacer cuando publicar más deja de funcionar."</div>
+        <div class="hookline"><span class="pp">Information Gap</span>"El número que casi ninguna clínica mide — y que predice si tendrás un mal trimestre."</div>
+      </div>
+    </div>
+
+    <div class="cluster">
+      <div class="cluster-head"><h3>TC-03 · El Sistema Comercial Veterinario</h3><span class="rol">Nivel 2→3 · Esperanza · Acto: La Esperanza</span></div>
+      <p class="idea">Idea que instala: "Existe otra forma de operar — y no es 'más marketing', es ingeniería."</p>
+      <div class="subtemas">
+        <div class="subtema"><b>Producto / método</b>Las 4 decisiones que separan una clínica reactiva de una predecible (abre el framework sin revelarlo).</div>
+        <div class="subtema"><b>Contenido educativo</b>Qué es Ingeniería Comercial Veterinaria y por qué no es marketing.</div>
+        <div class="subtema"><b>Orgánico / conversación</b>"¿Tu clínica es reactiva o predecible? 4 preguntas para saberlo" (introduce GV-08/GV-10).</div>
+        <div class="subtema"><b>Data</b>El marketing amplifica un sistema; no reemplaza su ausencia (Principio IV de la Teoría).</div>
+      </div>
+      <div style="margin-top:14px;">
+        <div class="hookline"><span class="pp">Contrarian Insight</span>"No necesitas más marketing. Necesitas menos azar."</div>
+        <div class="hookline"><span class="pp">Pattern Recognition</span>"Qué tienen en común las clínicas que crecen todos los años (pista: no es el marketing)."</div>
+        <div class="hookline"><span class="pp">Resource Optimization</span>"Cómo se ve una semana normal en una clínica que no depende de la suerte."</div>
+      </div>
+    </div>
+
+    <div class="cluster">
+      <div class="cluster-head"><h3>TC-04 · Ingeniería Comercial en la práctica</h3><span class="rol">Nivel 3 · Demostrar · Acto: La Demostración</span></div>
+      <p class="idea">Idea que instala: "Esto no es teoría — GrowVet ya lo hace, y lo hace un médico veterinario."</p>
+      <div class="subtemas">
+        <div class="subtema"><b>Producto / método</b>Detrás de cámaras: cómo GrowVet audita una clínica (proceso, no resultados).</div>
+        <div class="subtema"><b>Contenido educativo</b>De improvisar a operar con sistema: anatomía de un antes/después real.</div>
+        <div class="subtema"><b>Orgánico / conversación</b>El error #1 al intentar crecer con anuncios sin sistema (casos anonimizados).</div>
+        <div class="subtema"><b>Data</b>Capturas reales: Business Manager ordenado, flujos de WhatsApp, procesos medibles.</div>
+      </div>
+      <div style="margin-top:14px;">
+        <div class="hookline"><span class="pp">Pattern Recognition</span>"Después de auditar decenas de clínicas, este es el patrón que se repite en casi todas."</div>
+        <div class="hookline"><span class="pp">Failure Analysis</span>"El error que comete casi toda clínica cuando invierte en anuncios por primera vez."</div>
+        <div class="hookline"><span class="pp">Behavioral Insight</span>"Soy MVZ. Y por eso veo el negocio veterinario distinto a cualquier agencia."</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PARTE 4: PARRILLA / INGENIERIA NARRATIVA ============ -->
+  <section id="parrilla">
+    <span class="section-tag">Parte IV — Ingeniería Narrativa (parrilla 4 semanas)</span>
+    <h2>La serie documental</h2>
+    <p class="section-intro">No planificamos publicaciones: planificamos qué debe pensar el veterinario al terminar cada semana. Dos cuentas, dos roles: <b>@medvetpractica</b> amplifica y filtra (190K), <b>@growvet</b> construye autoridad y convierte.</p>
+
+    <!-- SEMANA 1 -->
+    <div class="week">
+      <div class="week-head"><span class="week-num">Semana 1 · TC-01</span><span class="acto">Acto I — El Diagnóstico</span></div>
+      <div class="shift"><span class="old-belief">"Necesito publicar más"</span> → <span class="new-belief">"Mi problema probablemente no es publicar"</span></div>
+
+      <div class="accounts">
+        <div class="account amp">
+          <p class="handle">@medvetpractica</p>
+          <span class="role">Amplificador — despertar y filtrar</span>
+          <ul>
+            <li><b>Reel:</b> "La mayoría de las clínicas no tiene un problema de medicina" (60s, cara a cámara, termina con la escena del Mes Fantasma).</li>
+            <li><b>Carrusel C1:</b> "El Mes Fantasma" (guion completo abajo).</li>
+            <li><b>Historias:</b> secuencia de 3 + encuesta "¿Has vivido un mes donde la agenda baja y nadie sabe por qué?" Sí, este año / Sí, más de una vez / No.</li>
+            <li><b>Filtro ICP:</b> historia explícita: "Si eres estudiante, guarda esto para el futuro. Si trabajas en clínica pero no decides el presupuesto, etiqueta al dueño."</li>
+          </ul>
+        </div>
+        <div class="account auth">
+          <p class="handle">@growvet</p>
+          <span class="role">Autoridad — profundidad conceptual</span>
+          <ul>
+            <li><b>Post fundacional:</b> extracto del Manifiesto (el bloque "cuando el crecimiento depende del voz a voz, no existe crecimiento — existe incertidumbre").</li>
+            <li><b>Carrusel:</b> "Anatomía de un Mes Fantasma: qué pasa cuando 'no pasa nada'" — versión analítica del C1.</li>
+            <li><b>Historias:</b> repost de la encuesta de @medvetpractica + resultados comentados al día siguiente.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="carousel">
+        <span class="c-tag">Carrusel C1 · @medvetpractica · guion slide a slide</span>
+        <h4>El Mes Fantasma</h4>
+        <div class="slide"><span class="n">01</span><p>Hay un mes que todas las clínicas veterinarias conocen. Nadie sabe cuándo llega. <b>El Mes Fantasma.</b></p></div>
+        <div class="slide"><span class="n">02</span><p>Es ese mes donde el teléfono suena menos. La agenda tiene huecos. Y nadie en el equipo puede explicar qué cambió.</p></div>
+        <div class="slide"><span class="n">03</span><p>No hiciste nada mal. No bajó la calidad médica. No renunció ningún doctor. Y aun así… los números bajaron.</p></div>
+        <div class="slide"><span class="n">04</span><p>La respuesta típica: hacer una promoción. Publicar más. Y esperar a que pase.</p></div>
+        <div class="slide"><span class="n">05</span><p>Y pasa. El mes siguiente mejora. Y como mejora… nadie investiga qué lo causó.</p></div>
+        <div class="slide"><span class="n">06</span><p>Ese es el verdadero problema: si no sabes por qué baja tu facturación, <b>tampoco sabes por qué sube</b>. Es un resultado sin causa conocida.</p></div>
+        <div class="slide"><span class="n">07</span><p>La mayoría de las clínicas no tiene un problema de medicina. Tiene un problema de <b>previsibilidad</b>.</p></div>
+        <div class="slide"><span class="n">08</span><p>¿Tu clínica ya vivió su Mes Fantasma este año? Cuéntame en comentarios. 🔖 Guarda esto — vamos a hablar mucho de este tema.</p></div>
+      </div>
+
+      <div class="stories">
+        <span class="s-tag">Secuencia de 3 historias · Semana 1 (repetir con variaciones 3–4 días)</span>
+        <div class="story-slot"><b>1 · Identificación</b><p>"Hay semanas donde la agenda está llena… y otras donde te preguntas qué cambió. Si diriges una clínica, sabes exactamente de qué hablo."</p></div>
+        <div class="story-slot"><b>2 · Reencuadre</b><p>"No es mala suerte. Y no se arregla publicando más. Es lo que pasa cuando la facturación depende de algo que nadie controla."</p></div>
+        <div class="story-slot"><b>3 · Apertura de bucle</b><p>"Esta semana le voy a poner nombre a ese mes que todas las clínicas conocen y nadie menciona. Atento."</p></div>
+      </div>
+    </div>
+
+    <!-- SEMANA 2 -->
+    <div class="week">
+      <div class="week-head"><span class="week-num">Semana 2 · TC-02</span><span class="acto">Acto II — La Confrontación</span></div>
+      <div class="shift"><span class="old-belief">"El voz a voz es suficiente"</span> → <span class="new-belief">"Depender solo del voz a voz me hace vulnerable"</span></div>
+
+      <div class="accounts">
+        <div class="account amp">
+          <p class="handle">@medvetpractica</p>
+          <span class="role">Amplificador — confrontar sin culpar</span>
+          <ul>
+            <li><b>Reel:</b> "El voz a voz es un premio, no una estrategia" (el reencuadre central de la semana).</li>
+            <li><b>Carrusel C2:</b> "La Ruleta del Voz a Voz" (guion abajo).</li>
+            <li><b>Historias:</b> reto del Índice de Dependencia: "abre tu agenda del mes pasado y calcula: ¿qué % de pacientes nuevos llegó SOLO por recomendación?" + caja de preguntas.</li>
+          </ul>
+        </div>
+        <div class="account auth">
+          <p class="handle">@growvet</p>
+          <span class="role">Autoridad — el costo de seguir igual</span>
+          <ul>
+            <li><b>Carrusel data:</b> "Dos clínicas del mismo tamaño. Una con 85% de dependencia, otra con 40%. La diferencia no se ve en un mes bueno — se ve en el malo."</li>
+            <li><b>Post:</b> caso anonimizado: la clínica excelente que perdió 30% de facturación cuando se mudó su 'cliente conector' del barrio.</li>
+            <li><b>Historias:</b> responder públicamente las respuestas del reto (con permiso) — primer momento de "el mercado habla nuestro idioma".</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="carousel">
+        <span class="c-tag">Carrusel C2 · @medvetpractica · guion slide a slide</span>
+        <h4>La Ruleta del Voz a Voz</h4>
+        <div class="slide"><span class="n">01</span><p>El voz a voz es lo mejor que tiene tu clínica. Y también lo más peligroso.</p></div>
+        <div class="slide"><span class="n">02</span><p>Lo mejor: un paciente recomendado confía más, cuestiona menos el precio y es más fiel. Nadie regala esa confianza.</p></div>
+        <div class="slide"><span class="n">03</span><p>Lo peligroso: <b>no lo controlas.</b> No sabes cuándo llega. No sabes cuándo se detiene. No sabes por qué.</p></div>
+        <div class="slide"><span class="n">04</span><p>El voz a voz es un <b>premio</b> por hacer buena medicina. No es una <b>estrategia</b> de crecimiento.</p></div>
+        <div class="slide"><span class="n">05</span><p>Cuando el 80% de tus pacientes nuevos llega solo por recomendación, tu clínica no tiene un motor. Tiene una ruleta.</p></div>
+        <div class="slide"><span class="n">06</span><p>Hazte una pregunta: ¿qué % de tus pacientes nuevos del mes pasado llegó SOLO por recomendación espontánea?</p></div>
+        <div class="slide"><span class="n">07</span><p>Si no puedes responder, ese es el primer síntoma. Si la respuesta es "casi todos", es el segundo.</p></div>
+        <div class="slide"><span class="n">08</span><p>Jugar tu facturación a la ruleta no es una estrategia. Construir un sistema, sí. De eso vamos a hablar la próxima semana.</p></div>
+      </div>
+
+      <div class="stories">
+        <span class="s-tag">Secuencia de 3 historias · Semana 2</span>
+        <div class="story-slot"><b>1 · Identificación</b><p>"¿Cuántos de tus pacientes de esta semana llegaron porque alguien los mandó? Probablemente la mayoría. Y eso habla bien de tu medicina."</p></div>
+        <div class="story-slot"><b>2 · Reencuadre</b><p>"Pero piensa esto: si mañana ese voz a voz baja — por lo que sea — ¿qué parte de tu facturación depende de un mecanismo que no controlas?"</p></div>
+        <div class="story-slot"><b>3 · Apertura de bucle</b><p>"Hay un número que mide exactamente eso. Se llama Índice de Dependencia. Mañana te enseño a calcularlo en 5 minutos."</p></div>
+      </div>
+    </div>
+
+    <!-- SEMANA 3 -->
+    <div class="week">
+      <div class="week-head"><span class="week-num">Semana 3 · TC-03</span><span class="acto">Acto III — La Esperanza</span></div>
+      <div class="shift"><span class="old-belief">"Necesito una agencia / más anuncios"</span> → <span class="new-belief">"Primero necesito un sistema"</span></div>
+
+      <div class="accounts">
+        <div class="account amp">
+          <p class="handle">@medvetpractica</p>
+          <span class="role">Amplificador — abrir la puerta a la solución</span>
+          <ul>
+            <li><b>Reel:</b> "No necesitas más marketing. Necesitas menos azar." (introduce 'Ingeniería Comercial' en 45 segundos).</li>
+            <li><b>Carrusel C3:</b> "Las 4 decisiones" (guion abajo).</li>
+            <li><b>Historias:</b> quiz "¿Tu clínica es reactiva o predecible?" — 4 preguntas con sticker de opciones.</li>
+          </ul>
+        </div>
+        <div class="account auth">
+          <p class="handle">@growvet</p>
+          <span class="role">Autoridad — aquí vive el método</span>
+          <ul>
+            <li><b>Post manifiesto:</b> "Por qué le decimos Ingeniería Comercial y no marketing" — estructura, método, precisión, repetibilidad.</li>
+            <li><b>Carrusel Teoría:</b> los 5 principios de la Teoría GrowVet, uno por slide.</li>
+            <li><b>Historias:</b> "el marketing amplifica un sistema; no reemplaza su ausencia" — mini-clase de 5 historias.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="carousel">
+        <span class="c-tag">Carrusel C3 · @medvetpractica · guion slide a slide</span>
+        <h4>Las 4 decisiones que separan una clínica reactiva de una predecible</h4>
+        <div class="slide"><span class="n">01</span><p>Una clínica no se vuelve predecible publicando más. Se vuelve predecible tomando 4 decisiones.</p></div>
+        <div class="slide"><span class="n">02</span><p><b>Decisión 1 — Diseñar.</b> ¿Por qué deberían elegirte a ti y no a la clínica que está a diez cuadras? Si la respuesta es "por calidad", todas dicen lo mismo.</p></div>
+        <div class="slide"><span class="n">03</span><p><b>Decisión 2 — Construir.</b> Cuando alguien pregunta por WhatsApp, ¿existe un proceso… o depende de quién conteste ese día?</p></div>
+        <div class="slide"><span class="n">04</span><p><b>Decisión 3 — Activar.</b> ¿Cómo llegan pacientes nuevos las semanas en que el voz a voz descansa?</p></div>
+        <div class="slide"><span class="n">05</span><p><b>Decisión 4 — Convertir.</b> De todos los interesados de este mes, ¿cuántos terminaron en la agenda? ¿Y quién le hizo seguimiento al resto?</p></div>
+        <div class="slide"><span class="n">06</span><p>Esto no es marketing. Es <b>ingeniería comercial</b>: estructura, método y repetibilidad aplicados al crecimiento de una clínica.</p></div>
+        <div class="slide"><span class="n">07</span><p>La mejor clínica no siempre es la que más sabe. Es la que construyó el mejor sistema comercial.</p></div>
+        <div class="slide"><span class="n">08</span><p>Guarda este carrusel y responde: ¿cuál de las 4 decisiones tiene tu clínica menos resuelta? Lee los comentarios — no estás solo.</p></div>
+      </div>
+
+      <div class="stories">
+        <span class="s-tag">Secuencia de 3 historias · Semana 3</span>
+        <div class="story-slot"><b>1 · Identificación</b><p>"Si esta semana entraran 50 consultas nuevas por WhatsApp… ¿tu clínica tiene un proceso para atenderlas, o sería un caos hermoso?"</p></div>
+        <div class="story-slot"><b>2 · Reencuadre</b><p>"Ese es el punto: invertir en anuncios sin sistema no resuelve el caos. Lo acelera. Primero el sistema, después la gasolina."</p></div>
+        <div class="story-slot"><b>3 · Apertura de bucle</b><p>"La próxima semana te voy a mostrar cómo se ve por dentro una clínica que ya opera así. Con capturas reales."</p></div>
+      </div>
+    </div>
+
+    <!-- SEMANA 4 -->
+    <div class="week">
+      <div class="week-head"><span class="week-num">Semana 4 · TC-04</span><span class="acto">Acto IV — La Demostración → Acto V — La Invitación</span></div>
+      <div class="shift"><span class="old-belief">"Suena bien pero es teoría"</span> → <span class="new-belief">"Quiero aprender ese método"</span></div>
+
+      <div class="accounts">
+        <div class="account amp">
+          <p class="handle">@medvetpractica</p>
+          <span class="role">Amplificador — evidencia + tráfico al registro</span>
+          <ul>
+            <li><b>Reel:</b> "Soy MVZ. Y por eso veo el negocio veterinario distinto a cualquier agencia" (la credencial como moat).</li>
+            <li><b>Carrusel C4:</b> "De improvisar a operar con sistema" — antes/después con capturas (⚑ insumo pendiente: 2–3 casos).</li>
+            <li><b>Días 25–28 · Acto V:</b> apertura de registro a la clase. Historias diarias con cuenta regresiva → link a la landing.</li>
+          </ul>
+        </div>
+        <div class="account auth">
+          <p class="handle">@growvet</p>
+          <span class="role">Autoridad — cierre y conversión</span>
+          <ul>
+            <li><b>Post proceso:</b> "Así audita GrowVet una clínica" — detrás de cámaras del método, sin revelar el framework completo.</li>
+            <li><b>Post invitación:</b> lanzamiento oficial de la clase con el título validado.</li>
+            <li><b>Historias:</b> responder objeciones reales recogidas en las semanas 1–3 (ya las tendremos documentadas).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="stories">
+        <span class="s-tag">Secuencia de 3 historias · Días de apertura (Acto V)</span>
+        <div class="story-slot"><b>1 · Identificación</b><p>"Durante 3 semanas hablamos del Mes Fantasma, la Ruleta del Voz a Voz y las 4 decisiones. Si algo de eso te sonó familiar…"</p></div>
+        <div class="story-slot"><b>2 · Promesa</b><p>"…preparé una clase en vivo donde te muestro el sistema completo que usamos para que una clínica deje de jugar su facturación a la suerte."</p></div>
+        <div class="story-slot"><b>3 · CTA</b><p>"Es gratis, es en vivo y los cupos del acompañamiento posterior son limitados. Link aquí arriba. Nos vemos adentro."</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PARTE 5: KPI ============ -->
+  <section id="kpi">
+    <span class="section-tag">Parte V — Medición</span>
+    <h2>El Índice de Adopción de Lenguaje</h2>
+    <p class="section-intro">El KPI central no es el registro: es si el mercado empieza a pensar con nuestras palabras. Se mide así, semana a semana, en una hoja simple:</p>
+
+    <div class="kpi-grid">
+      <div class="kpi"><b>1 · Menciones de lenguaje propio</b>Conteo semanal de comentarios y DMs que usan nuestros términos: "mes fantasma", "ruleta", "clínica reactiva", "sistema comercial", "dependo del voz a voz".<span class="how">Meta: crecimiento semana a semana. Registrar frases textuales — alimentan el webinar y la landing.</span></div>
+      <div class="kpi"><b>2 · Profundidad de conversación</b>Respuestas a encuestas y cajas de preguntas; ratio de respuestas "largas" (cuentan su caso) vs. taps.<span class="how">Una respuesta que narra su Mes Fantasma vale más que 100 likes.</span></div>
+      <div class="kpi"><b>3 · Señales de contenido conceptual</b>Guardados y compartidos de los carruseles C1–C4 (no likes). Visualización completa de las secuencias de 3 historias.<span class="how">Guardar = "quiero pensar en esto". Compartir = "conozco a alguien que vive esto".</span></div>
+      <div class="kpi"><b>4 · Funnel de validación (Etapa 2)</b>Registros al webinar · % de registros que son dueños/gerentes (pregunta en el formulario) · preguntas y objeciones recibidas.<span class="how">El formulario de la landing incluye la pregunta de rol exactamente para esto.</span></div>
+    </div>
+
+    <p class="section-intro" style="margin-top:8px;">Criterio de decisión: si al final de la semana 2 el lenguaje no aparece en comentarios (KPI 1 plano), el problema es el síntoma elegido, no el canal — se ajusta la escena, no el volumen de publicación.</p>
+  </section>
+
+  <!-- ============ PARTE 6: LANDING BRIEF ============ -->
+  <section id="landing">
+    <span class="section-tag">Parte VI — Brief de Landing (registro a la clase)</span>
+    <h2>La landing del webinar</h2>
+    <p class="section-intro">Objetivo único: registro a la clase gratuita en vivo (captura de lead calificado). Tráfico: orgánico desde ambas cuentas de Instagram (historias + bio). Estructura de captura con amplificación de dolor — el visitante llega tibio por el calentamiento, no frío.</p>
+
+    <div class="table-scroll">
+    <table>
+      <tr><th>Foundation</th><th>Definición</th></tr>
+      <tr><td><b>Producto</b></td><td>Clase gratuita en vivo (90 min) — puerta de entrada al programa de implementación (USD 147).</td></tr>
+      <tr><td><b>Objetivo</b></td><td>Registro con nombre, WhatsApp, email y <b>rol en la clínica</b> (filtro ICP + KPI 4).</td></tr>
+      <tr><td><b>UVP</b></td><td>La única clase sobre crecimiento veterinario dictada por un MVZ que enseña sistema comercial — no anuncios, no hacks, no "publica más".</td></tr>
+      <tr><td><b>Nivel de consciencia</b></td><td>Problema-consciente (el calentamiento ya hizo ese trabajo). La landing no educa desde cero: confirma y convierte.</td></tr>
+      <tr><td><b>Métrica de éxito</b></td><td>Conversión de landing ≥ 35% (tráfico tibio de historias) · ≥ 60% de registros con rol decisor.</td></tr>
+    </table>
+    </div>
+
+    <div class="landing-section">
+      <div class="ls-head"><h3>1 · Hero</h3><span class="ls-goal">Capturar + declarar la promesa</span></div>
+      <div class="copyblock">
+        <span class="cb-label">Pre-head</span>
+        <p style="font-family:'IBM Plex Mono',monospace;font-size:12px;">CLASE GRATUITA EN VIVO · PARA DUEÑOS Y GERENTES DE CLÍNICAS VETERINARIAS</p>
+        <span class="cb-label">Headline</span>
+        <p class="h">¿Por qué algunas clínicas siempre crecen mientras otras nunca saben cómo será el próximo mes?</p>
+        <span class="cb-label">Subhead</span>
+        <p>En 90 minutos vas a entender por qué tu crecimiento no depende de publicar más — y vas a conocer el sistema que usamos para que una clínica deje de jugarse la facturación a la Ruleta del Voz a Voz.</p>
+        <span class="cb-label">CTA</span>
+        <p><span class="cta-btn">Quiero reservar mi cupo gratis</span></p>
+        <p class="note">Debajo del botón: fecha, hora (con zona horaria) y "cupo limitado — la clase incluye espacio de preguntas en vivo".</p>
+      </div>
+    </div>
+
+    <div class="landing-section">
+      <div class="ls-head"><h3>2 · Pain — El Mes Fantasma</h3><span class="ls-goal">Hacer sentir el dolor con la escena, no con conceptos</span></div>
+      <div class="copyblock">
+        <p class="h">Hay un mes que tu clínica conoce bien.</p>
+        <p>El teléfono suena menos. La agenda tiene huecos que antes no estaban. Revisas: la calidad médica es la misma, el equipo es el mismo, los precios son los mismos.</p>
+        <p>Y aun así, los números bajaron. Nadie sabe exactamente por qué. Igual que nadie sabe exactamente por qué el mes pasado fue bueno.</p>
+        <p><b>Si no puedes explicar por qué baja tu facturación, tampoco puedes explicar por qué sube.</b> Y eso significa que no diriges tu crecimiento: lo presencias.</p>
+      </div>
+    </div>
+
+    <div class="landing-section">
+      <div class="ls-head"><h3>3 · Agitación — La Ruleta</h3><span class="ls-goal">Mostrar el costo de no actuar, sin culpar</span></div>
+      <div class="copyblock">
+        <p>No es tu culpa. A los médicos nos enseñaron medicina — nadie nos enseñó a construir la parte comercial de una clínica.</p>
+        <p>Por eso la mayoría crece con lo que tiene a la mano: el voz a voz. Y el voz a voz es extraordinario — pacientes que llegan recomendados confían más y son más fieles.</p>
+        <p>El problema es cuando es el <b>único</b> motor. Porque no lo controlas: no sabes cuándo llega, no sabes cuándo se detiene. Cada mes, tu nómina, tu tranquilidad y tus planes giran en una ruleta que otro hace girar.</p>
+        <p><b>El voz a voz es un premio por tu buena medicina. No es una estrategia de crecimiento.</b></p>
+      </div>
+    </div>
+
+    <div class="landing-section">
+      <div class="ls-head"><h3>4 · La salida — Qué vas a aprender</h3><span class="ls-goal">Introducir el sistema como el siguiente paso lógico</span></div>
+      <div class="copyblock">
+        <p class="h">En esta clase gratuita vas a descubrir:</p>
+        <p>→ Por qué la mayoría de las clínicas no tiene un problema de publicidad sino de <b>sistema</b> — y cómo saber cuál es tu caso.</p>
+        <p>→ El <b>Índice de Dependencia</b>: el número que predice tu próximo trimestre, y cómo calcularlo en 5 minutos con tu agenda del mes pasado.</p>
+        <p>→ Las <b>4 decisiones</b> que separan una clínica reactiva de una clínica predecible (y cuál es la que casi todas tienen sin resolver).</p>
+        <p>→ El modelo de <b>Ingeniería Comercial Veterinaria</b> que usamos en GrowVet para convertir crecimiento impredecible en un proceso consistente.</p>
+      </div>
+    </div>
+
+    <div class="landing-section">
+      <div class="ls-head"><h3>5 · Filtro — Para quién es (y para quién no)</h3><span class="ls-goal">Microsegmentación: subir calidad de registro, no volumen</span></div>
+      <div class="copyblock">
+        <p><b>Esta clase es para ti si:</b> eres dueño/a, socio/a o gerente de una clínica veterinaria y sientes que tu crecimiento depende demasiado de la suerte, la temporada o el voz a voz.</p>
+        <p><b>No es para ti si:</b> buscas trucos de redes sociales, hacks de algoritmo o resultados sin proceso. Aquí construimos sistemas, no fuegos artificiales.</p>
+        <p><b>Si eres estudiante o auxiliar:</b> este contenido te va a servir en el futuro — y le vas a hacer un favor enorme al dueño de tu clínica si le compartes este enlace.</p>
+      </div>
+    </div>
+
+    <div class="landing-section">
+      <div class="ls-head"><h3>6 · Autoridad — Quién enseña</h3><span class="ls-goal">La credencial no replicable</span></div>
+      <div class="copyblock">
+        <p class="h">Una clase de negocio veterinario dictada por un médico veterinario.</p>
+        <p>Soy Gustavo, MVZ y fundador de GrowVet. He estado en los dos lados: en la consulta, y detrás del sistema comercial de clínicas en Latinoamérica. Por eso esta clase no habla de "marketing para cualquier negocio" — habla del negocio veterinario, con sus tiempos, sus tutores y su realidad.</p>
+        <p>Detrás está la comunidad de Medicina Veterinaria Aplicada: más de 190.000 profesionales del sector.</p>
+        <p class="note">⚑ Ajustar bio a tus términos exactos antes de publicar. Añadir foto en clínica (bata + contexto real, no stock).</p>
+      </div>
+    </div>
+
+    <div class="landing-section">
+      <div class="ls-head"><h3>7 · Registro final</h3><span class="ls-goal">Cierre con urgencia honesta</span></div>
+      <div class="copyblock">
+        <p class="h">Tu clínica ya sabe hacer buena medicina. Esta clase es sobre lo que nadie te enseñó.</p>
+        <p>Formulario: Nombre · WhatsApp · Email · <b>¿Cuál es tu rol en la clínica?</b> (Dueño/a · Socio/a · Gerente/Administrador · Médico empleado · Estudiante/Auxiliar)</p>
+        <p><span class="cta-btn">Reservar mi cupo gratis</span></p>
+        <p style="margin-top:10px;">Microcopy bajo el botón: "La clase es en vivo y tendrá espacio de preguntas. Si no puedes asistir en vivo, igual regístrate: los registrados reciben acceso a la grabación por tiempo limitado."</p>
+      </div>
+    </div>
+
+    <p class="section-intro" style="margin-top:20px;">Nota de coherencia: la landing usa exactamente los términos que el calentamiento instaló (Mes Fantasma → semana 1, Ruleta e Índice de Dependencia → semana 2, 4 decisiones e Ingeniería Comercial → semana 3). Quien llegue a la landing sin haber visto el contenido igual entiende todo — pero quien lo vio siente que la página "habla su idioma nuevo". Esa es la señal de que la narrativa entró.</p>
+  </section>
+
+  <footer>
+    <p>Este documento cubre las Etapas 1 y 2 de la campaña de investigación pública (cambiar la conversación → validar interés). La Etapa 3 (primera cohorte de 10–20 clínicas para construir testimonios y casos) y la Etapa 4 (lanzamiento grande con narrativa validada) se diseñan con los datos que salgan de estas cuatro semanas.</p>
+    <div class="steps">
+      <span class="done">Manifiesto</span>
+      <span class="done">Teoría &amp; Diccionario</span>
+      <span class="done">Offer Canvas</span>
+      <span class="now">Validación · Parrilla + Landing</span>
+      <span>Webinar (guion)</span>
+      <span>Cohorte 1</span>
+      <span>Lanzamiento grande</span>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>

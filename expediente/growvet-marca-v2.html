@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GrowVet — Análisis de Marca &amp; Rediseño v2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#15324A; --paper:#F4F7F5; --sage:#5E8B7E; --terracota:#E08A4B;
+    --sage-deep:#47695D; --terracota-deep:#9C4F1F;
+    --navy-soft: rgba(21,50,74,0.06);
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; background:var(--paper); color:var(--navy);
+    font-family:'Plus Jakarta Sans', sans-serif; line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:920px;margin:0 auto;padding:56px 22px 90px;}
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace; font-size:12px; letter-spacing:0.14em;
+    text-transform:uppercase; color:var(--sage-deep); margin-bottom:16px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{content:'';width:24px;height:1px;background:var(--sage);display:inline-block;}
+  h1{
+    font-family:'Sora', sans-serif; font-weight:800; font-size:clamp(30px,4.5vw,44px);
+    line-height:1.15; margin:0 0 14px; letter-spacing:-0.01em;
+  }
+  .subtitle{font-size:16px;max-width:660px;color:rgba(21,50,74,0.78);margin:0 0 6px;}
+
+  section{margin-top:76px;}
+  .section-tag{
+    font-family:'IBM Plex Mono', monospace; font-size:12px; letter-spacing:0.1em;
+    text-transform:uppercase; color:var(--terracota-deep); margin-bottom:10px; display:block;
+  }
+  h2{font-family:'Sora', sans-serif;font-weight:700;font-size:26px;margin:0 0 10px;}
+  h3{font-family:'Sora', sans-serif;font-weight:700;font-size:17px;margin:0 0 8px;}
+  .section-intro{color:rgba(21,50,74,0.72);font-size:15px;max-width:660px;margin:0 0 22px;}
+
+  .insight{
+    background:#fff; border-left:3px solid var(--terracota); border-radius:0 8px 8px 0;
+    padding:20px 24px; margin:20px 0;
+  }
+  .insight p{margin:0 0 10px;font-size:14.5px;}
+  .insight p:last-child{margin:0;}
+  .insight .big{font-family:'Sora', sans-serif;font-weight:700;font-size:16.5px;}
+
+  /* chain */
+  .chain{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:20px 0;}
+  @media (max-width:760px){.chain{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:480px){.chain{grid-template-columns:1fr;}}
+  .link{background:#fff;border:1px solid rgba(21,50,74,0.1);border-radius:8px;padding:16px;position:relative;}
+  .link.proposed{border:1px dashed var(--terracota-deep);}
+  .link .l-tag{font-family:'IBM Plex Mono', monospace;font-size:10px;letter-spacing:0.05em;text-transform:uppercase;color:var(--sage-deep);display:block;margin-bottom:6px;}
+  .link .l-name{font-family:'Sora', sans-serif;font-weight:700;font-size:14.5px;margin:0 0 6px;}
+  .link p{margin:0;font-size:12.5px;color:rgba(21,50,74,0.78);}
+  .link .gv{font-family:'IBM Plex Mono', monospace;font-size:10px;color:var(--terracota-deep);display:block;margin-top:8px;}
+
+  .verdict{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0;}
+  @media (max-width:680px){.verdict{grid-template-columns:1fr;}}
+  .v-col{background:#fff;border:1px solid rgba(21,50,74,0.1);border-radius:8px;padding:20px 22px;}
+  .v-col.keep{border-top:3px solid var(--sage);}
+  .v-col.fix{border-top:3px solid var(--terracota-deep);}
+  .v-col h3{font-size:15px;}
+  .v-col ol{margin:0;padding-left:18px;font-size:13.5px;color:rgba(21,50,74,0.85);}
+  .v-col li{margin-bottom:10px;}
+  .v-col li b{color:var(--navy);}
+
+  .principles{margin:16px 0;}
+  .pr{display:grid;grid-template-columns:44px 1fr;gap:14px;padding:14px 0;border-top:1px solid rgba(21,50,74,0.1);}
+  .pr .pn{font-family:'IBM Plex Mono', monospace;font-size:12px;color:var(--sage-deep);}
+  .pr h4{font-family:'Sora', sans-serif;font-weight:700;font-size:14.5px;margin:0 0 4px;}
+  .pr p{margin:0;font-size:13.5px;color:rgba(21,50,74,0.78);}
+
+  /* mark showcase */
+  .marks{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0;}
+  @media (max-width:720px){.marks{grid-template-columns:1fr;}}
+  .mark-card{background:#fff;border:1px solid rgba(21,50,74,0.1);border-radius:10px;padding:22px;text-align:center;}
+  .mark-card .m-stage{display:flex;align-items:center;justify-content:center;height:150px;margin-bottom:14px;}
+  .mark-card h4{font-family:'Sora', sans-serif;font-weight:700;font-size:15px;margin:0 0 6px;text-align:left;}
+  .mark-card p{margin:0;font-size:12.5px;color:rgba(21,50,74,0.75);text-align:left;}
+  .mark-card .m-role{font-family:'IBM Plex Mono', monospace;font-size:10px;letter-spacing:0.05em;text-transform:uppercase;color:var(--terracota-deep);display:block;margin-bottom:8px;text-align:left;}
+
+  .lockup{
+    background:#fff;border:1px solid rgba(21,50,74,0.1);border-radius:10px;padding:40px 30px;
+    display:flex;align-items:center;justify-content:center;gap:22px;margin:20px 0;flex-wrap:wrap;
+  }
+  .lockup .lk-text{display:flex;flex-direction:column;}
+  .lockup .lk-name{font-family:'Sora', sans-serif;font-size:38px;letter-spacing:0.01em;line-height:1;}
+  .lockup .lk-name .grow{font-weight:400;}
+  .lockup .lk-name .vet{font-weight:800;}
+  .lockup .lk-cat{font-family:'IBM Plex Mono', monospace;font-size:10.5px;letter-spacing:0.18em;text-transform:uppercase;color:var(--sage-deep);margin-top:8px;}
+
+  .stress{
+    background:#fff;border:1px solid rgba(21,50,74,0.1);border-radius:10px;padding:26px;margin:20px 0;
+  }
+  .stress-row{display:flex;align-items:flex-end;gap:34px;flex-wrap:wrap;justify-content:center;}
+  .stress-item{text-align:center;}
+  .stress-item p{margin:8px 0 0;font-family:'IBM Plex Mono', monospace;font-size:10.5px;color:rgba(21,50,74,0.6);}
+
+  .apps{display:flex;gap:16px;align-items:center;justify-content:center;flex-wrap:wrap;margin:20px 0;}
+  .app-icon{width:84px;height:84px;border-radius:20px;display:flex;align-items:center;justify-content:center;}
+  .app-icon.dark{background:var(--navy);}
+  .app-icon.light{background:#fff;border:1px solid rgba(21,50,74,0.12);}
+
+  table{width:100%;border-collapse:collapse;background:#fff;border:1px solid rgba(21,50,74,0.1);border-radius:8px;overflow:hidden;font-size:13.5px;}
+  th{
+    font-family:'IBM Plex Mono', monospace;font-size:11px;letter-spacing:0.05em;text-transform:uppercase;
+    text-align:left;padding:12px 14px;background:var(--navy);color:#fff;font-weight:500;
+  }
+  td{padding:12px 14px;border-top:1px solid rgba(21,50,74,0.08);vertical-align:top;color:rgba(21,50,74,0.85);}
+  td b{color:var(--navy);}
+  .table-scroll{overflow-x:auto;margin:16px 0;}
+
+  .decision{
+    border:2px dashed var(--terracota-deep);border-radius:8px;padding:20px 22px;
+    background:rgba(224,138,75,0.05);margin:14px 0;
+  }
+  .decision h4{font-family:'Sora', sans-serif;font-weight:700;font-size:15px;margin:0 0 6px;}
+  .decision p{margin:0 0 6px;font-size:13.5px;color:rgba(21,50,74,0.85);}
+  .decision p:last-child{margin:0;}
+
+  footer{
+    margin-top:84px;padding-top:28px;border-top:1px solid rgba(21,50,74,0.12);
+    font-size:13px;color:rgba(21,50,74,0.6);
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="eyebrow">GrowVet — Identidad Visual · Análisis y Rediseño</div>
+  <h1>De la órbita a la ingeniería</h1>
+  <p class="subtitle">Auditoría de la primera exploración de isotipos, y propuesta v2 que integra todo el sistema estratégico: la categoría, el enemigo, el framework de 4 fases y el punto terracota.</p>
+
+  <!-- 0: DECISIONES INTEGRADAS -->
+  <section id="d">
+    <span class="section-tag">00 · Decisiones integradas en esta versión</span>
+    <h2>Lo que confirmaste — y cómo cambia el proyecto</h2>
+
+    <h3 style="margin-top:26px;">D1 ampliada · El enemigo no es una cosa: es una cadena</h3>
+    <p class="section-intro">Tu observación es correcta: la Ruleta sola deja ángulos descubiertos — el vacío de la universidad, la creencia de que estudiar bastaba. La solución no es elegir un enemigo entre esos ángulos: es organizarlos como <b>cadena causal</b>. Cada eslabón es un frente de contenido distinto, y juntos cuentan una sola historia:</p>
+
+    <div class="chain">
+      <div class="link proposed">
+        <span class="l-tag">1 · El origen</span>
+        <p class="l-name">El Vacío de Formación</p>
+        <p>La universidad enseña a salvar pacientes — no a sostener la clínica que los atiende. Nadie salió de la facultad sabiendo vender.</p>
+        <span class="gv">GV-15 · propuesta</span>
+      </div>
+      <div class="link proposed">
+        <span class="l-tag">2 · La creencia</span>
+        <p class="l-name">El Mito del Buen Médico</p>
+        <p>"La buena medicina se vende sola." La creencia que el Vacío instaló — y la negación exacta del Principio I de la Teoría.</p>
+        <span class="gv">GV-16 · propuesta</span>
+      </div>
+      <div class="link">
+        <span class="l-tag">3 · El mecanismo</span>
+        <p class="l-name">La Ruleta del Voz a Voz</p>
+        <p>Sin formación comercial, la clínica queda dependiendo del único motor que no requiere sistema: la recomendación.</p>
+        <span class="gv">GV-14</span>
+      </div>
+      <div class="link">
+        <span class="l-tag">4 · El síntoma</span>
+        <p class="l-name">El Mes Fantasma</p>
+        <p>La manifestación visible y recurrente. La escena donde todo el contenido comienza.</p>
+        <span class="gv">GV-13</span>
+      </div>
+    </div>
+
+    <div class="insight">
+      <p class="big">Sobre la culpa: la respuesta estratégica es separar culpa de responsabilidad.</p>
+      <p>La culpa nunca es del médico — es del Vacío. Eso nos pone en su equipo. Pero cerrarlo sí es su decisión, ahora que lo ve. La frase de marca: <b>"No es tu culpa que nadie te lo enseñara. Sí es tu decisión aprenderlo ahora."</b> Indignación contra el sistema formativo + empoderamiento del médico. Nunca acusación.</p>
+      <p>Mapa en la parrilla: Semana 1 = síntoma (Mes Fantasma) · Semana 2 = mecanismo (Ruleta) y cierra con el origen (Vacío — el momento de empatía tras la confrontación) · Semana 3 = rompe el Mito (que es literalmente el Principio I de la Teoría) · Semana 4 = demostración del sistema.</p>
+    </div>
+
+    <h3 style="margin-top:30px;">D3 redefinida · Demostración por comprensión, no por testimonio</h3>
+    <p class="section-intro">El caso de éxito existe pero no carga la narrativa: la carga el sistema mismo, mostrado de forma que el médico se autodiagnostique — "con razón no estaba vendiendo". Piezas intermedias que se reparten en las 4 semanas:</p>
+    <div class="table-scroll">
+    <table>
+      <tr><th>Pieza</th><th>Qué muestra</th><th>Semana</th></tr>
+      <tr><td><b>El Recorrido Invisible</b></td><td>El viaje de un tutor desde que ve la clínica hasta que agenda — con los 5 puntos exactos donde se pierde (Fricción Comercial en acción).</td><td>1</td></tr>
+      <tr><td><b>La cuenta que nadie hace</b></td><td>Cuántos interesados reales tuvo una clínica en un mes vs. cuántos llegaron a la agenda. El hueco entre ambos números es el sistema que falta.</td><td>2</td></tr>
+      <tr><td><b>Anatomía de un Motor de Pacientes</b></td><td>El diagrama del sistema completo — sin marcas, sin cifras de clientes. Solo la máquina, explicada.</td><td>3</td></tr>
+      <tr><td><b>Mini-auditoría pública</b></td><td>Una clínica compuesta/anónima auditada en cámara: qué está mal en su presencia comercial y por qué. Enseña el ojo del ingeniero.</td><td>4</td></tr>
+      <tr><td><b>El caso real</b></td><td>Se reserva como columna vertebral del webinar — narrado como proceso (de improvisar a operar con sistema), no como testimonio de feed.</td><td>Webinar</td></tr>
+    </table>
+    </div>
+    <p class="section-intro">D2 (niveles del diccionario): confirmada sin cambios — queda pendiente solo resolver la colisión "Clínica Visible" con el paquete de agencia. D4 (fecha del webinar): diferida hasta cerrar la parrilla final, correcto — la fecha aparecerá sola cuando el sistema esté completo.</p>
+  </section>
+
+  <!-- 1: AUDITORIA -->
+  <section id="audit">
+    <span class="section-tag">01 · Auditoría de la identidad v1</span>
+    <h2>Qué construiste bien — y dónde el símbolo traiciona la estrategia</h2>
+    <p class="section-intro">La exploración tiene un mérito real: es de las pocas primeras versiones con <b>argumento</b> — la secuencia caos → convergencia → núcleo → sistema es narrativa de marca, no decoración. El problema no está en el razonamiento: está en la conclusión visual que eligió.</p>
+
+    <div class="verdict">
+      <div class="v-col keep">
+        <h3>✓ Conservar</h3>
+        <ol>
+          <li><b>La secuencia de construcción.</b> Caos → convergencia → núcleo → sistema dinámico es exactamente nuestra historia (Ruleta → Punto Cero → Sistema). Se queda como racional del brandbook.</li>
+          <li><b>El mapeo conceptual.</b> Núcleo = inteligencia que coordina, Emergencia = transformación, OS = sistema. Los tres conceptos ya hablaban el idioma de la Teoría antes de que existiera.</li>
+          <li><b>VET en bold.</b> La credencial como ancla tipográfica del wordmark. Correcto y se mantiene.</li>
+          <li><b>Blanco y negro primero.</b> Decidir estructura antes de color es la disciplina correcta.</li>
+        </ol>
+      </div>
+      <div class="v-col fix">
+        <h3>✗ Corregir</h3>
+        <ol>
+          <li><b>El símbolo dibuja al enemigo.</b> La síntesis es una órbita: puntos girando alrededor de un centro. Acabamos de definir que el enemigo es la <i>Ruleta</i> — un círculo que gira con resultados al azar. El isotipo no puede ser visualmente una ruleta. La marca promete ingeniería y el símbolo quedó en astronomía.</li>
+          <li><b>Cliché de la categoría equivocada.</b> Órbitas, átomos y nodos son el uniforme visual de las startups de IA. La restricción del proyecto era no cambiar clichés veterinarios por clichés SaaS. El Concepto 03 (Operating System) era el más alineado con "Ingeniería Comercial" — y fue el menos aprovechado en la síntesis.</li>
+          <li><b>Ilegible en tamaño mínimo.</b> Arcos partidos + 8 puntos + núcleo: a 16–24 px se convierte en mancha. Ya lo había confirmado el stress test anterior; es la regla dura del proyecto.</li>
+          <li><b>La síntesis suma en vez de decidir.</b> Cuatro ideas comprimidas en una marca = complejidad. El símbolo final debe ser la conclusión del argumento, no el argumento completo.</li>
+          <li><b>Tagline suave.</b> "Sistemas que transforman clínicas" describe una actividad. El descriptor debe instalar la categoría: <i>Ingeniería Comercial Veterinaria</i>.</li>
+          <li><b>Seis atributos son demasiados.</b> La marca ya decidió sus dos: previsibilidad y autonomía. Todo lo demás es consecuencia.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2: PRINCIPIOS -->
+  <section id="principios">
+    <span class="section-tag">02 · Principios de rediseño</span>
+    <h2>Seis reglas derivadas de la estrategia</h2>
+    <div class="principles">
+      <div class="pr"><span class="pn">P1</span><div><h4>El símbolo dibuja la solución, no el enemigo.</h4><p>Estructura, retícula, módulo — no giro, no órbita, no azar. La geometría es la promesa.</p></div></div>
+      <div class="pr"><span class="pn">P2</span><div><h4>Una idea por pieza; un sistema de piezas para todo.</h4><p>Isotipo, monograma y dispositivo narrativo se reparten el trabajo. Ninguna pieza carga todas las ideas.</p></div></div>
+      <div class="pr"><span class="pn">P3</span><div><h4>Legible a 16 px o no existe.</h4><p>El avatar de Instagram y el favicon son el hábitat real del isotipo. Se diseña desde el tamaño mínimo hacia arriba.</p></div></div>
+      <div class="pr"><span class="pn">P4</span><div><h4>El punto terracota es el paciente.</h4><p>Un solo acento de color con significado fijo: la señal viva dentro del sistema. Propiedad de marca reconocible y repetible en todo el ecosistema.</p></div></div>
+      <div class="pr"><span class="pn">P5</span><div><h4>La ingeniería en la geometría; la calidez en la forma.</h4><p>Retícula estricta y radios consistentes (rigor) + esquinas redondeadas y el acento cálido (cercanía). Así se resuelve la tensión autoridad alta / distancia baja.</p></div></div>
+      <div class="pr"><span class="pn">P6</span><div><h4>El framework vive en el símbolo.</h4><p>Cuatro elementos = cuatro fases. El elemento distinto = Convertir: la fase donde la demanda se vuelve paciente en agenda.</p></div></div>
+    </div>
+  </section>
+
+  <!-- 3: EL SISTEMA -->
+  <section id="sistema">
+    <span class="section-tag">03 · Propuesta v2</span>
+    <h2>El sistema de marca</h2>
+    <p class="section-intro">Tres piezas, cada una con un trabajo. El isotipo es la conclusión del argumento; el monograma resuelve los tamaños mínimos; el dispositivo narrativo cuenta la transformación en el contenido.</p>
+
+    <div class="marks">
+      <div class="mark-card">
+        <div class="m-stage">
+          <svg width="120" height="120" viewBox="0 0 100 100" role="img" aria-label="Isotipo GrowVet">
+            <rect x="12" y="12" width="34" height="34" rx="9" fill="#15324A"/>
+            <rect x="54" y="12" width="34" height="34" rx="9" fill="#15324A"/>
+            <rect x="12" y="54" width="34" height="34" rx="9" fill="#15324A"/>
+            <circle cx="71" cy="71" r="17" fill="#E08A4B"/>
+          </svg>
+        </div>
+        <span class="m-role">Pieza principal · Isotipo</span>
+        <h4>El Motor de 4 Fases</h4>
+        <p>Tres módulos de estructura (Diseñar, Construir, Activar) y una señal viva (Convertir: el paciente que llega). Cada pieza tiene su lugar — la definición del Concepto 03, llevada a su conclusión. Se lee idéntico a 16 px y a 16 metros.</p>
+      </div>
+      <div class="mark-card">
+        <div class="m-stage">
+          <svg width="120" height="120" viewBox="0 0 100 100" role="img" aria-label="Monograma G">
+            <path d="M 70 26 H 38 Q 26 26 26 38 V 62 Q 26 74 38 74 H 62 Q 74 74 74 62 V 52 H 60"
+                  fill="none" stroke="#15324A" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="43" cy="46" r="7.5" fill="#E08A4B"/>
+          </svg>
+        </div>
+        <span class="m-role">Pieza de apoyo · Monograma</span>
+        <h4>La G-Sistema</h4>
+        <p>Una G de trazo continuo — el circuito que captura y dirige — con el punto terracota dentro: el paciente en el centro del sistema. Para favicon, sello, marca de agua y usos donde el isotipo compite con ruido.</p>
+      </div>
+      <div class="mark-card">
+        <div class="m-stage">
+          <svg width="230" height="100" viewBox="0 0 300 100" role="img" aria-label="Dispositivo narrativo: de la ruleta al sistema">
+            <!-- Ruleta: dots on a circle, one gap -->
+            <circle cx="88" cy="50" r="4.5" fill="#15324A"/>
+            <circle cx="76.9" cy="76.9" r="4.5" fill="#15324A"/>
+            <circle cx="50" cy="88" r="4.5" fill="#15324A"/>
+            <circle cx="23.1" cy="76.9" r="4.5" fill="#15324A"/>
+            <circle cx="12" cy="50" r="4.5" fill="#15324A"/>
+            <circle cx="23.1" cy="23.1" r="4.5" fill="#15324A"/>
+            <circle cx="50" cy="12" r="4.5" fill="#E08A4B"/>
+            <!-- flow chevrons -->
+            <path d="M 122 38 L 136 50 L 122 62" fill="none" stroke="#15324A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M 144 38 L 158 50 L 144 62" fill="none" stroke="#5E8B7E" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- sistema mini -->
+            <rect x="192" y="16" width="30" height="30" rx="8" fill="#15324A"/>
+            <rect x="230" y="16" width="30" height="30" rx="8" fill="#15324A"/>
+            <rect x="192" y="54" width="30" height="30" rx="8" fill="#15324A"/>
+            <circle cx="245" cy="69" r="15" fill="#E08A4B"/>
+          </svg>
+        </div>
+        <span class="m-role">Pieza narrativa · Dispositivo</span>
+        <h4>De la Ruleta al Sistema</h4>
+        <p>El mismo conjunto de puntos, dos destinos: girando en la ruleta o ubicado en el sistema. El punto terracota — el paciente — aparece en ambos estados: la pregunta es dónde termina. Para portadas de carrusel, aperturas de webinar y la landing. Aquí — y solo aquí — la ruleta puede dibujarse: como enemigo, nunca como marca.</p>
+      </div>
+    </div>
+
+    <h3 style="margin-top:34px;">Logo principal</h3>
+    <div class="lockup">
+      <svg width="86" height="86" viewBox="0 0 100 100">
+        <rect x="12" y="12" width="34" height="34" rx="9" fill="#15324A"/>
+        <rect x="54" y="12" width="34" height="34" rx="9" fill="#15324A"/>
+        <rect x="12" y="54" width="34" height="34" rx="9" fill="#15324A"/>
+        <circle cx="71" cy="71" r="17" fill="#E08A4B"/>
+      </svg>
+      <div class="lk-text">
+        <div class="lk-name"><span class="grow">GROW</span><span class="vet">VET</span></div>
+        <div class="lk-cat">Ingeniería Comercial Veterinaria</div>
+      </div>
+    </div>
+    <p class="section-intro">El descriptor cambia: de "sistemas que transforman clínicas" (actividad) a <b>"Ingeniería Comercial Veterinaria"</b> (categoría). Cada vez que el logo aparece, instala la categoría — trabajo doble sin costo extra.</p>
+
+    <h3 style="margin-top:34px;">Stress test de tamaños</h3>
+    <div class="stress">
+      <div class="stress-row">
+        <div class="stress-item">
+          <svg width="16" height="16" viewBox="0 0 100 100"><rect x="12" y="12" width="34" height="34" rx="9" fill="#15324A"/><rect x="54" y="12" width="34" height="34" rx="9" fill="#15324A"/><rect x="12" y="54" width="34" height="34" rx="9" fill="#15324A"/><circle cx="71" cy="71" r="17" fill="#E08A4B"/></svg>
+          <p>16 px · favicon</p>
+        </div>
+        <div class="stress-item">
+          <svg width="24" height="24" viewBox="0 0 100 100"><rect x="12" y="12" width="34" height="34" rx="9" fill="#15324A"/><rect x="54" y="12" width="34" height="34" rx="9" fill="#15324A"/><rect x="12" y="54" width="34" height="34" rx="9" fill="#15324A"/><circle cx="71" cy="71" r="17" fill="#E08A4B"/></svg>
+          <p>24 px</p>
+        </div>
+        <div class="stress-item">
+          <svg width="32" height="32" viewBox="0 0 100 100"><rect x="12" y="12" width="34" height="34" rx="9" fill="#15324A"/><rect x="54" y="12" width="34" height="34" rx="9" fill="#15324A"/><rect x="12" y="54" width="34" height="34" rx="9" fill="#15324A"/><circle cx="71" cy="71" r="17" fill="#E08A4B"/></svg>
+          <p>32 px · avatar chico</p>
+        </div>
+        <div class="stress-item">
+          <svg width="48" height="48" viewBox="0 0 100 100"><rect x="12" y="12" width="34" height="34" rx="9" fill="#15324A"/><rect x="54" y="12" width="34" height="34" rx="9" fill="#15324A"/><rect x="12" y="54" width="34" height="34" rx="9" fill="#15324A"/><circle cx="71" cy="71" r="17" fill="#E08A4B"/></svg>
+          <p>48 px</p>
+        </div>
+        <div class="stress-item">
+          <svg width="96" height="96" viewBox="0 0 100 100"><rect x="12" y="12" width="34" height="34" rx="9" fill="#15324A"/><rect x="54" y="12" width="34" height="34" rx="9" fill="#15324A"/><rect x="12" y="54" width="34" height="34" rx="9" fill="#15324A"/><circle cx="71" cy="71" r="17" fill="#E08A4B"/></svg>
+          <p>96 px</p>
+        </div>
+      </div>
+    </div>
+
+    <h3 style="margin-top:34px;">Aplicaciones</h3>
+    <div class="apps">
+      <div class="app-icon dark">
+        <svg width="52" height="52" viewBox="0 0 100 100"><rect x="12" y="12" width="34" height="34" rx="9" fill="#F4F7F5"/><rect x="54" y="12" width="34" height="34" rx="9" fill="#F4F7F5"/><rect x="12" y="54" width="34" height="34" rx="9" fill="#F4F7F5"/><circle cx="71" cy="71" r="17" fill="#E08A4B"/></svg>
+      </div>
+      <div class="app-icon light">
+        <svg width="52" height="52" viewBox="0 0 100 100"><rect x="12" y="12" width="34" height="34" rx="9" fill="#15324A"/><rect x="54" y="12" width="34" height="34" rx="9" fill="#15324A"/><rect x="12" y="54" width="34" height="34" rx="9" fill="#15324A"/><circle cx="71" cy="71" r="17" fill="#E08A4B"/></svg>
+      </div>
+      <div class="app-icon dark">
+        <svg width="52" height="52" viewBox="0 0 100 100"><path d="M 70 26 H 38 Q 26 26 26 38 V 62 Q 26 74 38 74 H 62 Q 74 74 74 62 V 52 H 60" fill="none" stroke="#F4F7F5" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><circle cx="43" cy="46" r="7.5" fill="#E08A4B"/></svg>
+      </div>
+      <div class="app-icon light">
+        <svg width="52" height="52" viewBox="0 0 100 100"><path d="M 70 26 H 38 Q 26 26 26 38 V 62 Q 26 74 38 74 H 62 Q 74 74 74 62 V 52 H 60" fill="none" stroke="#15324A" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><circle cx="43" cy="46" r="7.5" fill="#E08A4B"/></svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4: INTEGRACION -->
+  <section id="mapa">
+    <span class="section-tag">04 · Integración con el sistema estratégico</span>
+    <h2>Cada elemento tiene una razón</h2>
+    <div class="table-scroll">
+    <table>
+      <tr><th>Elemento visual</th><th>Qué codifica</th><th>De dónde viene</th></tr>
+      <tr><td><b>4 elementos del isotipo</b></td><td>Las 4 fases: Diseñar · Construir · Activar · Convertir</td><td>Framework de Evolución (Expediente §06)</td></tr>
+      <tr><td><b>3 módulos cuadrados</b></td><td>La estructura: procesos, repetibilidad, ingeniería</td><td>La categoría — Ingeniería Comercial (§01)</td></tr>
+      <tr><td><b>El círculo terracota</b></td><td>Convertir: el paciente que llega. La señal viva dentro del sistema</td><td>Diccionario: Motor de Pacientes (GV-05)</td></tr>
+      <tr><td><b>Retícula y radios consistentes</b></td><td>Previsibilidad — nada al azar, todo en su lugar</td><td>Teoría, Principio V</td></tr>
+      <tr><td><b>Esquinas redondeadas + acento cálido</b></td><td>Cercanía clínica — autoridad sin frialdad</td><td>Tensión autoridad alta / distancia baja (resuelta)</td></tr>
+      <tr><td><b>El dispositivo Ruleta→Sistema</b></td><td>La transformación completa: el enemigo y su antídoto en una imagen</td><td>Arquitectura narrativa (cadena causal)</td></tr>
+      <tr><td><b>"Ingeniería Comercial Veterinaria"</b></td><td>La categoría como descriptor permanente</td><td>Posicionamiento (§01)</td></tr>
+    </table>
+    </div>
+  </section>
+
+  <!-- 5: DECISIONES -->
+  <section id="dec">
+    <span class="section-tag">05 · Lo que espera tu confirmación</span>
+    <h2>Decisiones de esta ronda</h2>
+    <div class="decision">
+      <h4>B1 · La dirección del isotipo</h4>
+      <p>Motor de 4 Fases (modular) como pieza principal, G-Sistema como monograma, Ruleta→Sistema como dispositivo narrativo. Antes de afinar proporciones: ¿qué te transmite? La reacción sentida importa tanto como el análisis — si el modular no "se mueve" para ti como se movía la órbita, lo resolvemos con la versión animada (los módulos encendiéndose en secuencia 1→2→3→señal), no volviendo al giro.</p>
+    </div>
+    <div class="decision">
+      <h4>B2 · El descriptor</h4>
+      <p>"Ingeniería Comercial Veterinaria" reemplaza a "Sistemas que transforman clínicas". El anterior puede sobrevivir como frase de apoyo en la web, no como parte del logo.</p>
+    </div>
+    <div class="decision">
+      <h4>B3 · Los nuevos términos del enemigo</h4>
+      <p>El Vacío de Formación (GV-15) y El Mito del Buen Médico (GV-16) entran al Diccionario y la cadena causal reemplaza al "enemigo único" en la arquitectura narrativa. La parrilla se ajusta: el Vacío cierra la Semana 2, el Mito abre la Semana 3.</p>
+    </div>
+  </section>
+
+  <footer>
+    <p>GrowVet · Identidad v2 · Los SVG de este documento son vectores reales — al confirmar la dirección se entregan como archivos finales (SVG/PNG en todos los tamaños) y se actualiza el Expediente.</p>
+  </footer>
+
+</div>
+</body>
+</html>

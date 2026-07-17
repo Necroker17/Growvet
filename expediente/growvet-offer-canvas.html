@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GrowVet — Offer Canvas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#15324A; --paper:#F4F7F5; --sage:#5E8B7E; --terracota:#E08A4B;
+    --sage-deep:#47695D; --terracota-deep:#9C4F1F;
+    --navy-soft: rgba(21,50,74,0.06);
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; background:var(--paper); color:var(--navy);
+    font-family:'Plus Jakarta Sans', sans-serif; line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:920px;margin:0 auto;padding:56px 22px 90px;}
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace; font-size:12px; letter-spacing:0.14em;
+    text-transform:uppercase; color:var(--sage-deep); margin-bottom:16px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{content:'';width:24px;height:1px;background:var(--sage);display:inline-block;}
+  h1{
+    font-family:'Sora', sans-serif; font-weight:800; font-size:clamp(28px,4.5vw,42px);
+    line-height:1.15; margin:0 0 10px; letter-spacing:-0.01em;
+  }
+  .name-pending{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'IBM Plex Mono', monospace; font-size:11.5px;
+    color:var(--terracota-deep); border:1px dashed var(--terracota-deep);
+    padding:5px 10px; border-radius:4px; margin-bottom:22px;
+  }
+  .promesa{
+    font-size:16.5px; max-width:680px; color:rgba(21,50,74,0.8); margin:0 0 6px;
+  }
+  .resultado{
+    font-family:'Sora', sans-serif; font-weight:700; font-size:17px;
+    color:var(--sage-deep); margin:18px 0 34px; border-left:3px solid var(--sage);
+    padding-left:14px;
+  }
+
+  .canvas-grid{
+    display:grid;
+    grid-template-columns: 1.3fr 1fr;
+    grid-template-areas:
+      "mecanismo precio"
+      "entregables bonos"
+      "garantia escasez";
+    gap:14px;
+  }
+  @media (max-width:720px){
+    .canvas-grid{grid-template-columns:1fr; grid-template-areas:
+      "mecanismo" "precio" "entregables" "bonos" "garantia" "escasez";}
+  }
+  .cell{
+    background:#fff; border:1px solid rgba(21,50,74,0.1); border-radius:6px;
+    padding:20px 22px;
+  }
+  .cell-tag{
+    font-family:'IBM Plex Mono', monospace; font-size:11px; letter-spacing:0.08em;
+    text-transform:uppercase; color:var(--terracota-deep); display:block; margin-bottom:10px;
+  }
+  .cell p{margin:0;font-size:14.5px;color:rgba(21,50,74,0.85);}
+  .cell ul{margin:0;padding-left:18px;font-size:14px;color:rgba(21,50,74,0.85);}
+  .cell li{margin-bottom:6px;}
+  #mecanismo{grid-area:mecanismo;}
+  #precio{grid-area:precio;background:var(--navy);border-color:var(--navy);}
+  #precio .cell-tag{color:#F4B183;}
+  #precio p{color:#fff;}
+  #entregables{grid-area:entregables;}
+  #bonos{grid-area:bonos;}
+  #garantia{grid-area:garantia;}
+  #escasez{grid-area:escasez;}
+
+  .price-tag{font-family:'Sora', sans-serif;font-weight:800;font-size:30px;color:#fff;margin:0 0 6px;}
+
+  section.objeciones{margin-top:44px;}
+  .section-tag{
+    font-family:'IBM Plex Mono', monospace; font-size:12px; letter-spacing:0.1em;
+    text-transform:uppercase; color:var(--terracota-deep); margin-bottom:10px; display:block;
+  }
+  h2{font-family:'Sora', sans-serif;font-weight:700;font-size:22px;margin:0 0 18px;}
+  .obj-row{
+    display:grid; grid-template-columns: 1fr 1.3fr; gap:20px;
+    padding:16px 0; border-top:1px solid rgba(21,50,74,0.1);
+  }
+  @media (max-width:640px){.obj-row{grid-template-columns:1fr;}}
+  .obj-q{font-style:italic;color:rgba(21,50,74,0.7);font-size:14px;}
+  .obj-a{font-size:14px;}
+  .obj-a b{color:var(--sage-deep);font-family:'IBM Plex Mono', monospace;font-weight:500;font-size:11.5px;text-transform:uppercase;letter-spacing:0.03em;display:block;margin-bottom:4px;}
+
+  footer{
+    margin-top:80px; padding-top:28px; border-top:1px solid rgba(21,50,74,0.12);
+    font-size:13.5px; color:rgba(21,50,74,0.65);
+  }
+  footer .steps{
+    font-family:'IBM Plex Mono', monospace; font-size:12.5px; color:var(--navy);
+    margin-top:12px; display:flex; flex-wrap:wrap; gap:8px;
+  }
+  footer .steps span{background:var(--navy-soft);padding:5px 10px;border-radius:3px;}
+  footer .steps span.done{background:var(--sage-deep);color:#fff;}
+  footer .steps span.now{background:var(--terracota-deep);color:#fff;}
+  footer .paused{margin-top:14px;font-size:12.5px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="eyebrow">GrowVet — Offer Canvas</div>
+  <h1>Implementación en vivo del<br>Sistema Comercial Veterinario</h1>
+  <div class="name-pending">Nombre definitivo del programa — pendiente hasta cerrar la oferta</div>
+
+  <p class="promesa">En una jornada intensiva construyes la base del sistema comercial de tu clínica: dejas de depender únicamente del voz a voz y empiezas a atraer, convertir y dar seguimiento a pacientes de forma más consistente.</p>
+  <p class="resultado">Resultado principal → Sales con el sistema comercial de tu clínica funcionando, no solo planeado.</p>
+
+  <div class="canvas-grid">
+    <div class="cell" id="mecanismo">
+      <span class="cell-tag">Mecanismo</span>
+      <p>No es una agencia que publica por ti, ni un curso grabado de Meta Ads, ni más contenido suelto en Instagram. Es una implementación guiada en vivo: en una sola jornada construyes — con acompañamiento directo — la infraestructura técnica y comercial que una agencia tardaría semanas en entregar, y que un curso nunca verifica que quede implementada. La diferencia no es el contenido: es que al final del día el sistema ya está funcionando, no pendiente de "cuando tenga tiempo".</p>
+    </div>
+
+    <div class="cell" id="precio">
+      <span class="cell-tag">Precio &amp; anclaje</span>
+      <p class="price-tag">USD 147</p>
+      <p>2 pagos disponibles. No se compara con cursos — se compara con el costo de seguir sin sistema comercial, y con el valor de un proceso que la clínica sigue usando después de la jornada.</p>
+    </div>
+
+    <div class="cell" id="entregables">
+      <span class="cell-tag">Entregables</span>
+      <ul>
+        <li>Diagnóstico comercial de tu clínica</li>
+        <li>Oferta principal definida</li>
+        <li>Infraestructura de Meta configurada</li>
+        <li>Business Manager organizado</li>
+        <li>Pixel instalado</li>
+        <li>WhatsApp preparado para gestionar prospectos</li>
+        <li>Campaña lista para publicar</li>
+        <li>Calendario de contenidos base</li>
+        <li>Guiones de atención por WhatsApp</li>
+        <li>Checklist de implementación a 30 días</li>
+      </ul>
+    </div>
+
+    <div class="cell" id="bonos">
+      <span class="cell-tag">Bonos (anti-objeción)</span>
+      <ul>
+        <li>Biblioteca de anuncios que funcionan en clínicas veterinarias</li>
+        <li>Plantillas de WhatsApp para consultas y citas</li>
+        <li>Calendario de contenidos a 90 días</li>
+        <li>Checklist de auditoría comercial en 20 minutos</li>
+        <li>Grabación disponible 90 días</li>
+      </ul>
+    </div>
+
+    <div class="cell" id="garantia">
+      <span class="cell-tag">Garantía</span>
+      <p>Si completas la jornada y no quedan implementados los elementos técnicos del programa, tienes una sesión adicional de acompañamiento para completarlos. Garantía de implementación, no de resultados.</p>
+    </div>
+
+    <div class="cell" id="escasez">
+      <span class="cell-tag">Escasez ética</span>
+      <p>Cada participante recibe acompañamiento directo para configurar su Business Manager, Pixel y WhatsApp durante la jornada — no es una clase pasiva. Pasado cierto número de personas, ese acompañamiento deja de ser posible. 20–30 cupos es el límite real de atención en vivo, no un número arbitrario.</p>
+    </div>
+  </div>
+
+  <section class="objeciones">
+    <span class="section-tag">Objeciones → Cómo las resolvemos</span>
+    <h2>Antes de que las digan, ya están resueltas</h2>
+
+    <div class="obj-row">
+      <p class="obj-q">"Ya probé publicidad y no funcionó."</p>
+      <p class="obj-a"><b>Resuelto por</b>El mecanismo: el problema nunca fue el anuncio, fue la ausencia de un sistema detrás de él.</p>
+    </div>
+    <div class="obj-row">
+      <p class="obj-q">"USD 147 es caro para un taller."</p>
+      <p class="obj-a"><b>Resuelto por</b>El reencuadre: no es un taller, es una implementación guiada — y el anclaje frente al costo de seguir sin sistema.</p>
+    </div>
+    <div class="obj-row">
+      <p class="obj-q">"No tengo tiempo para una jornada completa."</p>
+      <p class="obj-a"><b>Resuelto por</b>Los entregables tangibles (todo queda implementado, no pendiente) + Bono 5, grabación 90 días.</p>
+    </div>
+    <div class="obj-row">
+      <p class="obj-q">"Mi clínica es muy chica / grande para esto."</p>
+      <p class="obj-a"><b>Resuelto por</b>El primer entregable: un diagnóstico comercial personalizado a su clínica, no una plantilla genérica.</p>
+    </div>
+    <div class="obj-row">
+      <p class="obj-q">"¿Y si al final me quedo solo con teoría?"</p>
+      <p class="obj-a"><b>Resuelto por</b>La garantía de implementación: sesión adicional si algo no quedó funcionando.</p>
+    </div>
+  </section>
+
+  <footer>
+    <p>Este canvas es la base para el guion del Webinar (Fase 2) y toda la secuencia de lanzamiento (Fase 3). El framework visual y el nombre del método siguen en pausa — no abandonados — y se retoman cuando quieras volver a esa capa.</p>
+    <div class="steps">
+      <span class="done">01 · Manifiesto</span>
+      <span class="done">02 · Teoría &amp; Diccionario</span>
+      <span class="now">03 · Offer Canvas</span>
+      <span>04 · Webinar</span>
+      <span>05 · Lanzamiento</span>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>

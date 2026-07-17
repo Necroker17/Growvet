@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Expediente GrowVet — Documento Maestro del Proyecto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#15324A; --paper:#F4F7F5; --sage:#5E8B7E; --terracota:#E08A4B;
+    --sage-deep:#47695D; --terracota-deep:#9C4F1F;
+    --navy-soft: rgba(21,50,74,0.06);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0; background:var(--paper); color:var(--navy);
+    font-family:'Plus Jakarta Sans', sans-serif; line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:920px;margin:0 auto;padding:56px 22px 90px;}
+
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace; font-size:12px; letter-spacing:0.14em;
+    text-transform:uppercase; color:var(--sage-deep); margin-bottom:16px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{content:'';width:24px;height:1px;background:var(--sage);display:inline-block;}
+  h1{
+    font-family:'Sora', sans-serif; font-weight:800; font-size:clamp(32px,5vw,50px);
+    line-height:1.12; margin:0 0 14px; letter-spacing:-0.01em;
+  }
+  .subtitle{font-size:16.5px;max-width:640px;color:rgba(21,50,74,0.78);margin:0 0 6px;}
+  .meta{font-family:'IBM Plex Mono', monospace;font-size:12px;color:rgba(21,50,74,0.6);margin-top:14px;}
+
+  /* TOC */
+  .toc{
+    background:#fff;border:1px solid rgba(21,50,74,0.1);border-radius:10px;
+    padding:22px 26px;margin:36px 0 0;
+    display:grid;grid-template-columns:repeat(2,1fr);gap:6px 24px;
+  }
+  @media (max-width:640px){.toc{grid-template-columns:1fr;}}
+  .toc a{
+    cursor:pointer;
+    font-family:'IBM Plex Mono', monospace;font-size:12.5px;color:var(--navy);
+    text-decoration:none;padding:6px 0;border-bottom:1px dashed rgba(21,50,74,0.12);
+    display:flex;gap:10px;
+  }
+  .toc a:hover{color:var(--terracota-deep);}
+  .toc a .n{color:var(--sage-deep);}
+
+  section{margin-top:84px;scroll-margin-top:24px;}
+  .section-tag{
+    font-family:'IBM Plex Mono', monospace; font-size:12px; letter-spacing:0.1em;
+    text-transform:uppercase; color:var(--terracota-deep); margin-bottom:10px; display:block;
+  }
+  h2{font-family:'Sora', sans-serif;font-weight:700;font-size:28px;margin:0 0 12px;}
+  h3{font-family:'Sora', sans-serif;font-weight:700;font-size:18px;margin:0 0 10px;}
+  .section-intro{color:rgba(21,50,74,0.72);font-size:15px;max-width:660px;margin:0 0 22px;}
+
+  .statement{
+    background:var(--navy);color:#fff;border-radius:10px;padding:28px 30px;margin:22px 0;
+  }
+  .statement p{margin:0 0 12px;font-size:16px;color:rgba(255,255,255,0.94);}
+  .statement p:last-child{margin:0;}
+  .statement .big{font-family:'Sora', sans-serif;font-weight:700;font-size:20px;color:#fff;}
+  .statement .accent{color:#F4B183;}
+
+  .insight{
+    background:#fff; border-left:3px solid var(--terracota); border-radius:0 8px 8px 0;
+    padding:20px 24px; margin:20px 0;
+  }
+  .insight p{margin:0 0 10px;font-size:14.5px;}
+  .insight p:last-child{margin:0;}
+  .insight .big{font-family:'Sora', sans-serif;font-weight:700;font-size:16px;}
+
+  /* principles */
+  .principle{
+    display:grid;grid-template-columns:48px 1fr;gap:18px;
+    padding:20px 0;border-top:1px solid rgba(21,50,74,0.1);
+  }
+  .principle-num{font-family:'Sora', sans-serif;font-weight:700;font-size:19px;color:var(--sage-deep);}
+  .principle-title{font-family:'Sora', sans-serif;font-weight:700;font-size:16.5px;margin:0 0 6px;}
+  .principle p{margin:0;font-size:14px;color:rgba(21,50,74,0.78);}
+
+  /* dictionary */
+  .group-title{
+    font-family:'IBM Plex Mono', monospace;font-size:12.5px;letter-spacing:0.06em;
+    text-transform:uppercase;color:var(--navy);background:var(--navy-soft);
+    display:inline-block;padding:6px 12px;border-radius:3px;margin:26px 0 14px;
+  }
+  .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;}
+  @media (max-width:640px){.cards{grid-template-columns:1fr;} .principle{grid-template-columns:38px 1fr;}}
+  .card{
+    background:#fff;border:1px solid rgba(21,50,74,0.1);border-radius:6px;padding:18px 18px 16px;
+  }
+  .card.proposed{border:1px dashed var(--terracota-deep);}
+  .card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:8px;}
+  .code{font-family:'IBM Plex Mono', monospace;font-size:11px;color:var(--sage-deep);letter-spacing:0.04em;}
+  .badge{
+    font-family:'IBM Plex Mono', monospace;font-size:10px;letter-spacing:0.06em;text-transform:uppercase;
+    color:var(--terracota-deep);border:1px solid var(--terracota-deep);padding:2px 6px;border-radius:3px;white-space:nowrap;
+  }
+  .concept{font-family:'Sora', sans-serif;font-weight:700;font-size:15.5px;margin:0 0 6px;}
+  .def{font-size:13.5px;color:rgba(21,50,74,0.8);margin:0 0 10px;}
+  .func{font-size:12px;color:var(--navy);border-top:1px solid rgba(21,50,74,0.08);padding-top:8px;margin:0;}
+  .func b{color:var(--sage-deep);font-family:'IBM Plex Mono', monospace;font-weight:500;font-size:10.5px;letter-spacing:0.04em;text-transform:uppercase;display:block;margin-bottom:3px;}
+
+  /* tri layers */
+  .tri-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0;}
+  @media (max-width:680px){.tri-grid{grid-template-columns:1fr;}}
+  .tri{background:#fff;border:1px solid rgba(21,50,74,0.1);border-radius:8px;padding:18px;}
+  .tri .lvl{font-family:'IBM Plex Mono', monospace;font-size:10.5px;letter-spacing:0.06em;text-transform:uppercase;color:var(--sage-deep);display:block;margin-bottom:8px;}
+  .tri .name{font-family:'Sora', sans-serif;font-weight:700;font-size:16px;margin:0 0 8px;}
+  .tri p{margin:0;font-size:13px;color:rgba(21,50,74,0.78);}
+  .tri.hero-tri{border:2px solid var(--terracota-deep);}
+
+  /* evolution ladder */
+  .ladder{
+    background:#fff;border:1px solid rgba(21,50,74,0.1);border-radius:10px;padding:26px;
+    margin:20px 0;
+  }
+  .rung{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:12px 0;border-top:1px dashed rgba(21,50,74,0.15);align-items:baseline;}
+  .rung:first-child{border-top:none;}
+  @media (max-width:560px){.rung{grid-template-columns:1fr;gap:4px;}}
+  .rung .stage{font-family:'Sora', sans-serif;font-weight:700;font-size:14.5px;}
+  .rung .stage.phase{color:var(--terracota-deep);font-family:'IBM Plex Mono', monospace;font-weight:500;font-size:12px;text-transform:uppercase;letter-spacing:0.06em;}
+  .rung p{margin:0;font-size:13.5px;color:rgba(21,50,74,0.78);}
+
+  /* tables */
+  table{width:100%;border-collapse:collapse;background:#fff;border:1px solid rgba(21,50,74,0.1);border-radius:8px;overflow:hidden;font-size:13.5px;}
+  th{
+    font-family:'IBM Plex Mono', monospace;font-size:11px;letter-spacing:0.05em;text-transform:uppercase;
+    text-align:left;padding:12px 14px;background:var(--navy);color:#fff;font-weight:500;
+  }
+  td{padding:12px 14px;border-top:1px solid rgba(21,50,74,0.08);vertical-align:top;color:rgba(21,50,74,0.85);}
+  td b{color:var(--navy);}
+  .table-scroll{overflow-x:auto;margin:16px 0;}
+
+  /* offer canvas mini */
+  .canvas-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:18px 0;}
+  @media (max-width:680px){.canvas-grid{grid-template-columns:1fr;}}
+  .cell{background:#fff;border:1px solid rgba(21,50,74,0.1);border-radius:6px;padding:18px 20px;}
+  .cell.navy{background:var(--navy);border-color:var(--navy);}
+  .cell.navy .cell-tag{color:#F4B183;}
+  .cell.navy p, .cell.navy li{color:#fff;}
+  .cell-tag{
+    font-family:'IBM Plex Mono', monospace;font-size:11px;letter-spacing:0.08em;
+    text-transform:uppercase;color:var(--terracota-deep);display:block;margin-bottom:8px;
+  }
+  .cell p{margin:0;font-size:13.5px;color:rgba(21,50,74,0.85);}
+  .cell ul{margin:0;padding-left:17px;font-size:13px;color:rgba(21,50,74,0.85);}
+  .cell li{margin-bottom:5px;}
+  .price-tag{font-family:'Sora', sans-serif;font-weight:800;font-size:26px;color:#fff;margin:0 0 4px;}
+
+  /* accounts */
+  .accounts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0;}
+  @media (max-width:680px){.accounts{grid-template-columns:1fr;}}
+  .account{background:#fff;border:1px solid rgba(21,50,74,0.1);border-radius:8px;padding:18px 20px;}
+  .account.amp{border-top:3px solid var(--sage);}
+  .account.auth{border-top:3px solid var(--navy);}
+  .account .handle{font-family:'IBM Plex Mono', monospace;font-size:12.5px;font-weight:500;margin-bottom:2px;}
+  .account .role{font-size:11px;color:rgba(21,50,74,0.6);text-transform:uppercase;letter-spacing:0.05em;font-family:'IBM Plex Mono', monospace;margin-bottom:10px;display:block;}
+  .account p{margin:0;font-size:13.5px;color:rgba(21,50,74,0.8);}
+
+  /* weeks compact */
+  .week-row{
+    display:grid;grid-template-columns:110px 1fr;gap:16px;
+    padding:16px 0;border-top:1px solid rgba(21,50,74,0.1);
+  }
+  @media (max-width:600px){.week-row{grid-template-columns:1fr;gap:6px;}}
+  .week-id{font-family:'IBM Plex Mono', monospace;font-size:11.5px;color:var(--sage-deep);text-transform:uppercase;letter-spacing:0.05em;line-height:1.5;}
+  .week-id .acto{color:var(--terracota-deep);display:block;}
+  .shift{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px;margin-bottom:6px;}
+  .old-belief{color:rgba(21,50,74,0.65);text-decoration:line-through;text-decoration-color:rgba(21,50,74,0.4);}
+  .new-belief{color:var(--navy);font-weight:600;background:rgba(94,139,126,0.14);padding:2px 8px;border-radius:3px;}
+  .week-row p{margin:0;font-size:13px;color:rgba(21,50,74,0.75);}
+
+  /* etapas */
+  .etapas{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0;}
+  @media (max-width:760px){.etapas{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:480px){.etapas{grid-template-columns:1fr;}}
+  .etapa{background:#fff;border:1px solid rgba(21,50,74,0.1);border-radius:8px;padding:16px;}
+  .etapa .e-num{font-family:'IBM Plex Mono', monospace;font-size:10.5px;color:var(--terracota-deep);text-transform:uppercase;letter-spacing:0.05em;display:block;margin-bottom:6px;}
+  .etapa .e-name{font-family:'Sora', sans-serif;font-weight:700;font-size:14px;margin:0 0 6px;}
+  .etapa p{margin:0;font-size:12.5px;color:rgba(21,50,74,0.75);}
+
+  /* kpi */
+  .kpi-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:18px 0;}
+  @media (max-width:600px){.kpi-grid{grid-template-columns:1fr;}}
+  .kpi{background:#fff;border:1px solid rgba(21,50,74,0.1);border-radius:8px;padding:16px 18px;font-size:13px;}
+  .kpi b{font-family:'Sora', sans-serif;display:block;margin-bottom:5px;font-size:13.5px;}
+
+  /* landing outline */
+  .l-outline{background:#fff;border:1px solid rgba(21,50,74,0.1);border-radius:10px;padding:24px 26px;margin:18px 0;}
+  .l-row{display:grid;grid-template-columns:34px 180px 1fr;gap:14px;padding:11px 0;border-top:1px dashed rgba(21,50,74,0.15);font-size:13.5px;align-items:baseline;}
+  .l-row:first-child{border-top:none;}
+  @media (max-width:680px){.l-row{grid-template-columns:34px 1fr;} .l-row .l-goal{grid-column:2;}}
+  .l-row .n{font-family:'IBM Plex Mono', monospace;color:var(--sage-deep);font-size:12px;}
+  .l-row .l-name{font-family:'Sora', sans-serif;font-weight:700;font-size:14px;}
+  .l-row .l-goal{color:rgba(21,50,74,0.75);}
+
+  /* roadmap */
+  .road{margin:20px 0;}
+  .road-item{
+    display:grid;grid-template-columns:110px 1fr;gap:16px;padding:14px 0;
+    border-top:1px solid rgba(21,50,74,0.1);align-items:baseline;
+  }
+  @media (max-width:560px){.road-item{grid-template-columns:1fr;gap:4px;}}
+  .status{
+    font-family:'IBM Plex Mono', monospace;font-size:10.5px;letter-spacing:0.05em;text-transform:uppercase;
+    padding:4px 9px;border-radius:3px;display:inline-block;white-space:nowrap;
+  }
+  .status.done{background:var(--sage-deep);color:#fff;}
+  .status.now{background:var(--terracota-deep);color:#fff;}
+  .status.next{background:var(--navy-soft);color:var(--navy);}
+  .road-item h4{font-family:'Sora', sans-serif;font-weight:700;font-size:15px;margin:0 0 4px;}
+  .road-item p{margin:0;font-size:13.5px;color:rgba(21,50,74,0.75);}
+
+  /* decisions */
+  .decision{
+    border:2px dashed var(--terracota-deep);border-radius:8px;padding:20px 22px;
+    background:rgba(224,138,75,0.05);margin:14px 0;
+  }
+  .decision h4{font-family:'Sora', sans-serif;font-weight:700;font-size:15px;margin:0 0 6px;}
+  .decision p{margin:0;font-size:13.5px;color:rgba(21,50,74,0.85);}
+
+  /* brand chips */
+  .brand-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0;}
+  @media (max-width:640px){.brand-grid{grid-template-columns:repeat(2,1fr);}}
+  .swatch{border-radius:8px;padding:14px;border:1px solid rgba(21,50,74,0.1);}
+  .swatch .chip{height:44px;border-radius:6px;margin-bottom:10px;}
+  .swatch p{margin:0;font-family:'IBM Plex Mono', monospace;font-size:11px;color:var(--navy);}
+  .swatch p b{display:block;font-size:12px;}
+
+  .doc-list{margin:14px 0;padding:0;list-style:none;}
+  .doc-list li{
+    padding:10px 0;border-top:1px dashed rgba(21,50,74,0.15);font-size:13.5px;
+    display:flex;gap:10px;align-items:baseline;
+  }
+  .doc-list li:first-child{border-top:none;}
+  .doc-list .fname{font-family:'IBM Plex Mono', monospace;font-size:12px;color:var(--sage-deep);}
+
+  footer{
+    margin-top:90px;padding-top:28px;border-top:1px solid rgba(21,50,74,0.12);
+    font-size:13px;color:rgba(21,50,74,0.6);
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="eyebrow">Expediente GrowVet — Documento Maestro</div>
+  <h1>El Proyecto GrowVet</h1>
+  <p class="subtitle">Sistema operativo intelectual, comercial y narrativo. Todo el proyecto en un solo documento: la categoría, el lenguaje, la oferta, la campaña y el camino.</p>
+  <p class="meta">Versión 1.0 · Julio 2026 · Documento vivo — se actualiza con cada decisión</p>
+
+  <nav class="toc">
+    <a data-target="s01"><span class="n">01</span> La Categoría</a>
+    <a data-target="s02"><span class="n">02</span> El Manifiesto</a>
+    <a data-target="s03"><span class="n">03</span> La Teoría GrowVet</a>
+    <a data-target="s04"><span class="n">04</span> Diccionario Propietario</a>
+    <a data-target="s05"><span class="n">05</span> Arquitectura Narrativa</a>
+    <a data-target="s06"><span class="n">06</span> Framework de Evolución</a>
+    <a data-target="s07"><span class="n">07</span> Ecosistema y Cuentas</a>
+    <a data-target="s08"><span class="n">08</span> La Oferta</a>
+    <a data-target="s09"><span class="n">09</span> Estrategia de Validación</a>
+    <a data-target="s10"><span class="n">10</span> Landing del Webinar</a>
+    <a data-target="s11"><span class="n">11</span> Roadmap y Estado</a>
+    <a data-target="s12"><span class="n">12</span> Decisiones Pendientes</a>
+    <a data-target="s13"><span class="n">13</span> Sistema de Marca</a>
+    <a data-target="s14"><span class="n">14</span> Archivo de Documentos</a>
+  </nav>
+
+  <!-- 01 CATEGORIA -->
+  <section id="s01">
+    <span class="section-tag">01 · Posicionamiento</span>
+    <h2>La Categoría</h2>
+    <p class="section-intro">GrowVet no compite en la categoría "marketing veterinario". La crea una nueva:</p>
+    <div class="statement">
+      <p class="big">Ingeniería Comercial <span class="accent">para Clínicas Veterinarias</span></p>
+      <p>No marketing. Ingeniería: estructura, método, precisión, sistema, repetibilidad. GrowVet es la empresa que profesionaliza el sistema comercial de las clínicas veterinarias en Latinoamérica.</p>
+      <p>La Gran Idea: <b>"La mejor clínica no siempre es la que más sabe. Es la que construyó el mejor sistema comercial."</b></p>
+    </div>
+    <div class="insight">
+      <p class="big">El diferencial no replicable</p>
+      <p>GrowVet está fundada por un MVZ. Ninguna agencia genérica puede hablar del negocio veterinario desde adentro de la consulta. Todo el posicionamiento pone esta credencial al frente: <i>"una empresa de salud merece la misma rigurosidad comercial que aplica en medicina".</i></p>
+    </div>
+  </section>
+
+  <!-- 02 MANIFIESTO -->
+  <section id="s02">
+    <span class="section-tag">02 · Documento fundacional</span>
+    <h2>El Manifiesto</h2>
+    <p class="section-intro">La declaración de guerra de la marca. Versión esencial (el texto completo vive como pieza propia):</p>
+    <div class="statement">
+      <p>Durante demasiado tiempo las clínicas han intentado crecer haciendo más publicaciones, más promociones, más descuentos. Y cuando eso deja de funcionar, la conclusión siempre es la misma: <i>"la publicidad no sirve".</i></p>
+      <p><b>Nosotros pensamos diferente.</b> No creemos que una clínica crezca porque publica más. Creemos que una clínica crece cuando construye un sistema comercial.</p>
+      <p>Cuando el crecimiento depende del voz a voz, no existe crecimiento — existe incertidumbre. Por eso no enseñamos anuncios, ni algoritmos, ni hacks. <span class="accent"><b>Diseñamos sistemas.</b></span> Porque los sistemas convierten el crecimiento accidental en crecimiento repetible.</p>
+      <p>Ese es el trabajo de GrowVet.</p>
+    </div>
+  </section>
+
+  <!-- 03 TEORIA -->
+  <section id="s03">
+    <span class="section-tag">03 · La explicación del mundo</span>
+    <h2>La Teoría GrowVet</h2>
+    <p class="section-intro">Del Crecimiento Comercial Veterinario. Cinco principios que no hablan de herramientas — son la forma en que GrowVet interpreta el negocio. Todo producto, contenido o servicio debe poder rastrearse a uno de estos principios.</p>
+
+    <div class="principle"><div class="principle-num">I</div><div>
+      <p class="principle-title">Una buena medicina no garantiza un crecimiento sostenible.</p>
+      <p>La calidad clínica es la base, pero no genera demanda por sí sola ni asegura que esa demanda regrese.</p>
+    </div></div>
+    <div class="principle"><div class="principle-num">II</div><div>
+      <p class="principle-title">El crecimiento sin sistema es crecimiento accidental.</p>
+      <p>Si nadie puede explicar por qué la clínica creció, ese crecimiento no se puede repetir. Depende de la suerte, no de una decisión.</p>
+    </div></div>
+    <div class="principle"><div class="principle-num">III</div><div>
+      <p class="principle-title">Toda clínica necesita un sistema comercial antes de invertir más en marketing.</p>
+      <p>Invertir en anuncios sin sistema es acelerar el caos. Primero el sistema, después la inversión que lo alimenta.</p>
+    </div></div>
+    <div class="principle"><div class="principle-num">IV</div><div>
+      <p class="principle-title">El marketing amplifica un sistema; no reemplaza su ausencia.</p>
+      <p>Si el sistema es débil, el marketing solo produce más ruido. Si es sólido, lo multiplica.</p>
+    </div></div>
+    <div class="principle"><div class="principle-num">V</div><div>
+      <p class="principle-title">La previsibilidad crea autonomía para el propietario.</p>
+      <p>Cuando el dueño puede anticipar cuántos pacientes llegarán y por qué, deja de ser prisionero de su propia clínica. Aquí se conectan los dos ejes de marca: previsibilidad y autonomía.</p>
+    </div></div>
+  </section>
+
+  <!-- 04 DICCIONARIO -->
+  <section id="s04">
+    <span class="section-tag">04 · El activo que nadie puede copiar</span>
+    <h2>Diccionario Propietario</h2>
+    <p class="section-intro">Catorce términos organizados en tres grupos narrativos. Objetivo: que el mercado piense usando nuestro lenguaje. El KPI central de toda la campaña es la adopción de estos términos.</p>
+
+    <span class="group-title">Grupo 01 — El Diagnóstico</span>
+    <div class="cards">
+      <div class="card"><div class="card-top"><span class="code">GV-01</span></div>
+        <p class="concept">Crecimiento Accidental</p>
+        <p class="def">Crecimiento que depende del azar, el voz a voz espontáneo o acciones aisladas, sin un sistema repetible detrás.</p>
+        <p class="func"><b>Función</b>El enemigo técnico — el diagnóstico que el método enseña.</p></div>
+      <div class="card"><div class="card-top"><span class="code">GV-02</span></div>
+        <p class="concept">Fricción Comercial</p>
+        <p class="def">Cualquier obstáculo que reduce la conversión entre el interés de un cliente y la cita agendada.</p>
+        <p class="func"><b>Función</b>Diagnóstico operativo.</p></div>
+      <div class="card"><div class="card-top"><span class="code">GV-03</span></div>
+        <p class="concept">Índice de Dependencia</p>
+        <p class="def">Proporción de pacientes que llegan exclusivamente por recomendación espontánea, sin proceso comercial detrás.</p>
+        <p class="func"><b>Función</b>Indicador de riesgo — mientras más alto, más frágil el crecimiento.</p></div>
+      <div class="card proposed"><div class="card-top"><span class="code">GV-13</span><span class="badge">Propuesta</span></div>
+        <p class="concept">El Mes Fantasma</p>
+        <p class="def">El mes donde la agenda se vacía y nadie en la clínica puede explicar qué cambió. El síntoma que toda clínica reconoce.</p>
+        <p class="func"><b>Función</b>Síntoma bandera — la puerta de entrada de todo el contenido público.</p></div>
+      <div class="card proposed"><div class="card-top"><span class="code">GV-14</span><span class="badge">Propuesta</span></div>
+        <p class="concept">La Ruleta del Voz a Voz</p>
+        <p class="def">Jugar la facturación de la clínica a un mecanismo que no se controla. El voz a voz es un premio por la buena medicina — no una estrategia de crecimiento.</p>
+        <p class="func"><b>Función</b>El enemigo público — contra qué lucha la marca en el mercado.</p></div>
+    </div>
+
+    <span class="group-title">Grupo 02 — La Solución</span>
+    <div class="cards">
+      <div class="card"><div class="card-top"><span class="code">GV-04</span></div>
+        <p class="concept">Sistema Comercial Veterinario</p>
+        <p class="def">Conjunto de procesos que permite atraer, convertir y fidelizar pacientes de forma consistente.</p>
+        <p class="func"><b>Función</b>La solución central — el producto real detrás de cada servicio.</p></div>
+      <div class="card"><div class="card-top"><span class="code">GV-05</span></div>
+        <p class="concept">Motor de Pacientes</p>
+        <p class="def">El mecanismo del sistema que genera demanda y la convierte en citas mediante procesos coordinados.</p>
+        <p class="func"><b>Función</b>Mecanismo operativo.</p></div>
+      <div class="card"><div class="card-top"><span class="code">GV-06</span></div>
+        <p class="concept">Oferta Clínica</p>
+        <p class="def">La forma en que una clínica comunica la transformación que ofrece — no el listado de servicios que presta.</p>
+        <p class="func"><b>Función</b>Posicionamiento frente al mercado.</p></div>
+      <div class="card"><div class="card-top"><span class="code">GV-12</span></div>
+        <p class="concept">Capacidad Comercial Instalada</p>
+        <p class="def">Nivel de preparación real de una clínica para crecer sin deteriorar la experiencia del paciente ni saturar al equipo.</p>
+        <p class="func"><b>Función</b>Medida de escalamiento.</p></div>
+    </div>
+
+    <span class="group-title">Grupo 03 — El Camino</span>
+    <div class="cards">
+      <div class="card"><div class="card-top"><span class="code">GV-07</span></div>
+        <p class="concept">Punto Cero Comercial</p>
+        <p class="def">El momento en que una clínica decide dejar de depender únicamente del voz a voz y empieza, deliberadamente, a construir un sistema.</p>
+        <p class="func"><b>Función</b>Hito de transformación — inicio simbólico de todo proceso con GrowVet.</p></div>
+      <div class="card"><div class="card-top"><span class="code">GV-08</span></div>
+        <p class="concept">Clínica Reactiva</p>
+        <p class="def">Responde a la falta de pacientes con promociones o acciones puntuales, sin proceso que las sostenga.</p>
+        <p class="func"><b>Función</b>Nivel 1 de la escalera.</p></div>
+      <div class="card proposed"><div class="card-top"><span class="code">GV-09</span><span class="badge">Propuesta</span></div>
+        <p class="concept">Clínica Visible</p>
+        <p class="def">Ya reconocida en su zona, pero sigue dependiendo del entorno — ubicación, temporada, voz a voz — más que de un sistema propio.</p>
+        <p class="func"><b>Función</b>Nivel 2 — visibilidad sin previsibilidad. ⚑ Colisión de nombre con paquete de agencia (ver Decisiones).</p></div>
+      <div class="card"><div class="card-top"><span class="code">GV-10</span></div>
+        <p class="concept">Clínica Predecible</p>
+        <p class="def">Opera con procesos medibles y puede anticipar, con razonable certeza, cómo será su próximo mes.</p>
+        <p class="func"><b>Función</b>Nivel 3 — donde el crecimiento deja de ser accidental.</p></div>
+      <div class="card proposed"><div class="card-top"><span class="code">GV-11</span><span class="badge">Propuesta</span></div>
+        <p class="concept">Clínica Escalable</p>
+        <p class="def">Puede delegar, abrir sedes o invertir con base en un sistema que funciona sin depender de una sola persona.</p>
+        <p class="func"><b>Función</b>Nivel 4 — la autonomía completa del propietario.</p></div>
+    </div>
+  </section>
+
+  <!-- 05 ARQUITECTURA NARRATIVA -->
+  <section id="s05">
+    <span class="section-tag">05 · Cómo habla la marca</span>
+    <h2>Arquitectura Narrativa de Tres Capas</h2>
+    <p class="section-intro">El principio rector viene de la propia medicina: <b>el paciente habla en síntomas, el médico traduce a diagnósticos.</b> Ningún tutor llega diciendo "mi perro tiene leishmaniasis" — llega diciendo "mi perro no come". El contenido público habla en síntoma; el método habla en diagnóstico.</p>
+    <div class="tri-grid">
+      <div class="tri hero-tri">
+        <span class="lvl">Capa 1 · El síntoma (lo que duele)</span>
+        <p class="name">El Mes Fantasma</p>
+        <p>La escena que hace decir "eso me pasa". Puerta de entrada de reels, carruseles e historias.</p>
+      </div>
+      <div class="tri hero-tri">
+        <span class="lvl">Capa 2 · El enemigo (contra qué luchamos)</span>
+        <p class="name">La Ruleta del Voz a Voz</p>
+        <p>No ataca al voz a voz (sagrado en el gremio) — ataca <b>depender</b> de él. Es imagen, no concepto: se puede dibujar, no culpa al veterinario, y su antídoto natural es un sistema.</p>
+      </div>
+      <div class="tri">
+        <span class="lvl">Capa 3 · El diagnóstico (el método)</span>
+        <p class="name">Crecimiento Accidental</p>
+        <p>El término técnico que el alumno aprende dentro del webinar y el programa. El momento "ah, esto tiene nombre" que da autoridad al método.</p>
+      </div>
+    </div>
+    <div class="insight">
+      <p class="big">La conversación que queremos cambiar</p>
+      <p>Hoy el mercado dice: <i>"necesito publicar más"</i>. El objetivo de toda la comunicación es que diga: <i>"necesito un sistema comercial"</i>. Ese cambio de conversación — no los likes, no los registros — es la medida real de que la narrativa está entrando.</p>
+    </div>
+  </section>
+
+  <!-- 06 FRAMEWORK -->
+  <section id="s06">
+    <span class="section-tag">06 · El modelo</span>
+    <h2>Framework de Evolución</h2>
+    <p class="section-intro">Un solo diagrama une la escalera de niveles con las cuatro fases del método. Las fases son <b>decisiones</b>, no herramientas — Meta, WhatsApp y los anuncios pertenecen al mecanismo, nunca al deseo.</p>
+    <div class="ladder">
+      <div class="rung"><span class="stage">Clínica Reactiva</span><p>Espera pacientes. Reacciona. Hace promociones. Improvisa. (Punto A)</p></div>
+      <div class="rung"><span class="stage phase">↓ Fase 1 · Diseñar</span><p>¿Por qué deberían elegirte a ti y no a la clínica de diez cuadras más allá?</p></div>
+      <div class="rung"><span class="stage phase">↓ Fase 2 · Construir</span><p>Cuando alguien se interesa, ¿existe un proceso o depende de quién conteste el WhatsApp?</p></div>
+      <div class="rung"><span class="stage phase">↓ Fase 3 · Activar</span><p>¿Cómo llegan pacientes nuevos cuando el voz a voz descansa?</p></div>
+      <div class="rung"><span class="stage phase">↓ Fase 4 · Convertir</span><p>¿Cuántos interesados terminaron en la agenda — y quién hizo seguimiento al resto?</p></div>
+      <div class="rung"><span class="stage">Clínica Predecible</span><p>Genera demanda. Tiene procesos. Mide. Mejora. (Punto B)</p></div>
+      <div class="rung"><span class="stage">Clínica Escalable</span><p>Puede delegar, abrir sedes, invertir. La autonomía completa del propietario. (Horizonte)</p></div>
+    </div>
+    <p class="section-intro" style="margin-top:6px;">⚑ La pieza gráfica oficial de este framework es el siguiente entregable de la fase visual (ver Roadmap). El nombre del método se elige <b>después</b> de que todo el marco intelectual esté cerrado — con los 5 criterios ya definidos: propiedad intelectual, registrable, certificable, extensible, vigente a 10 años. Hay 20 candidatos en lista de espera.</p>
+  </section>
+
+  <!-- 07 ECOSISTEMA -->
+  <section id="s07">
+    <span class="section-tag">07 · Estructura</span>
+    <h2>Ecosistema y Cuentas</h2>
+    <div class="accounts">
+      <div class="account amp">
+        <p class="handle">@medvetpractica · 190K</p>
+        <span class="role">El Amplificador</span>
+        <p>Genera atención, educa, despierta curiosidad y filtra hacia el ecosistema. No intenta cerrar la venta. Comunidad "Medicina Veterinaria Aplicada" — el canal de distribución masiva.</p>
+      </div>
+      <div class="account auth">
+        <p class="handle">@growvet</p>
+        <span class="role">La Autoridad</span>
+        <p>Aquí viven el método, los conceptos, el manifiesto, los casos, el webinar y las ventas. La atención llega desde la comunidad grande; la construcción de marca ocurre aquí.</p>
+      </div>
+    </div>
+    <div class="table-scroll">
+    <table>
+      <tr><th>Línea de negocio</th><th>Rol en el ecosistema</th><th>Estado</th></tr>
+      <tr><td><b>Agencia GrowVet</b> (3 paquetes escalonados en COP)</td><td>Servicio core — implementación directa del sistema comercial en clínicas.</td><td>Operando. ⚑ Nombres de paquetes en revisión por colisión con el Diccionario.</td></tr>
+      <tr><td><b>Programa / Taller</b> (implementación guiada, USD 147)</td><td>Puerta de entrada de pago. Producto de validación de la categoría.</td><td>Oferta diseñada (ver 08). Nombre pendiente.</td></tr>
+      <tr><td><b>Webinar gratuito</b></td><td>Conversión de audiencia tibia a interesados calificados.</td><td>Estructura definida; guion en cola tras la validación.</td></tr>
+      <tr><td><b>Comunidad de pago (Skool)</b></td><td>Retención y recurrencia post-programa.</td><td>Plataforma elegida; se activa tras la primera cohorte.</td></tr>
+      <tr><td><b>VetAI CRM</b></td><td>Capa de software del ecosistema (voice-first, agentes IA). Juego largo.</td><td>Spec técnica completa; desarrollo cloud-only en cola.</td></tr>
+    </table>
+    </div>
+  </section>
+
+  <!-- 08 OFERTA -->
+  <section id="s08">
+    <span class="section-tag">08 · Offer Canvas</span>
+    <h2>La Oferta</h2>
+    <p class="section-intro">No es un taller — es una <b>implementación en vivo del Sistema Comercial Veterinario</b>. Promesa: en una jornada intensiva construyes la base del sistema comercial de tu clínica. Resultado: sales con el sistema funcionando, no solo planeado.</p>
+    <div class="canvas-grid">
+      <div class="cell navy">
+        <span class="cell-tag">Precio &amp; anclaje</span>
+        <p class="price-tag">USD 147</p>
+        <p>2 pagos disponibles. No se compara con cursos — se compara con el costo de seguir sin sistema, y con un proceso que la clínica sigue usando después.</p>
+      </div>
+      <div class="cell">
+        <span class="cell-tag">Mecanismo</span>
+        <p>No es agencia, ni curso grabado, ni contenido suelto. Es implementación guiada: al final del día la infraestructura está funcionando — no pendiente de "cuando tenga tiempo".</p>
+      </div>
+      <div class="cell">
+        <span class="cell-tag">Entregables (10)</span>
+        <ul>
+          <li>Diagnóstico comercial + Oferta principal definida</li>
+          <li>Meta / Business Manager / Pixel configurados</li>
+          <li>WhatsApp preparado + guiones de atención</li>
+          <li>Campaña lista + calendario base + checklist 30 días</li>
+        </ul>
+      </div>
+      <div class="cell">
+        <span class="cell-tag">Bonos anti-objeción (5)</span>
+        <ul>
+          <li>Biblioteca de anuncios que funcionan en clínicas</li>
+          <li>Plantillas de WhatsApp + calendario 90 días</li>
+          <li>Checklist de auditoría en 20 min</li>
+          <li>Grabación disponible 90 días</li>
+        </ul>
+      </div>
+      <div class="cell">
+        <span class="cell-tag">Garantía</span>
+        <p>De implementación, no de resultados: si algo técnico no quedó funcionando, sesión adicional de acompañamiento para completarlo.</p>
+      </div>
+      <div class="cell">
+        <span class="cell-tag">Escasez ética</span>
+        <p>20–30 cupos: el límite real de acompañamiento técnico en vivo por persona, no un número inventado.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 09 VALIDACION -->
+  <section id="s09">
+    <span class="section-tag">09 · Campaña de investigación pública</span>
+    <h2>Estrategia de Validación</h2>
+    <p class="section-intro">Antes del lanzamiento grande: cambiar la conversación, validar interés, construir prueba. Cuatro etapas:</p>
+    <div class="etapas">
+      <div class="etapa"><span class="e-num">Etapa 1 · 10–14 días</span><p class="e-name">Cambiar la conversación</p><p>Introducir los conceptos. No vender. La parrilla de 4 semanas de abajo.</p></div>
+      <div class="etapa"><span class="e-num">Etapa 2</span><p class="e-name">Validar interés</p><p>Webinar gratuito. Observar quién se registra, qué preguntan, qué objeciones aparecen.</p></div>
+      <div class="etapa"><span class="e-num">Etapa 3</span><p class="e-name">Primera cohorte</p><p>10–20 clínicas. No para ganar dinero: para construir testimonios, casos, lenguaje y mejoras del método.</p></div>
+      <div class="etapa"><span class="e-num">Etapa 4</span><p class="e-name">Lanzamiento grande</p><p>Con narrativa validada, prueba, casos y una oferta más sólida.</p></div>
+    </div>
+
+    <h3 style="margin-top:32px;">La serie documental (4 semanas · 5 actos)</h3>
+    <p class="section-intro">Ingeniería Narrativa: no se planifican publicaciones — se planifica qué debe pensar el veterinario al terminar cada semana. Cada semana tiene su topic cluster, sus carruseles guionizados, su secuencia de 3 historias y sus hooks (detalle completo en el documento de validación).</p>
+
+    <div class="week-row">
+      <div class="week-id">Semana 1<span class="acto">Acto I · El Diagnóstico</span></div>
+      <div>
+        <div class="shift"><span class="old-belief">"Necesito publicar más"</span> → <span class="new-belief">"Mi problema probablemente no es publicar"</span></div>
+        <p>Cluster: El Mes Fantasma. Carrusel C1 guionizado, reel "la mayoría de las clínicas no tiene un problema de medicina", encuestas de identificación, filtro ICP explícito.</p>
+      </div>
+    </div>
+    <div class="week-row">
+      <div class="week-id">Semana 2<span class="acto">Acto II · La Confrontación</span></div>
+      <div>
+        <div class="shift"><span class="old-belief">"El voz a voz es suficiente"</span> → <span class="new-belief">"Depender solo del voz a voz me hace vulnerable"</span></div>
+        <p>Cluster: La Ruleta del Voz a Voz. Carrusel C2, reto del Índice de Dependencia en historias, caso anonimizado del costo de seguir igual.</p>
+      </div>
+    </div>
+    <div class="week-row">
+      <div class="week-id">Semana 3<span class="acto">Acto III · La Esperanza</span></div>
+      <div>
+        <div class="shift"><span class="old-belief">"Necesito una agencia / más anuncios"</span> → <span class="new-belief">"Primero necesito un sistema"</span></div>
+        <p>Cluster: Sistema Comercial Veterinario. Carrusel C3 "Las 4 decisiones", introducción de Ingeniería Comercial, los 5 principios de la Teoría en @growvet.</p>
+      </div>
+    </div>
+    <div class="week-row">
+      <div class="week-id">Semana 4<span class="acto">Actos IV–V · Demostración → Invitación</span></div>
+      <div>
+        <div class="shift"><span class="old-belief">"Suena bien pero es teoría"</span> → <span class="new-belief">"Quiero aprender ese método"</span></div>
+        <p>Cluster: Ingeniería Comercial en la práctica. Antes/después con capturas reales (⚑ insumo pendiente), credencial MVZ, y días 25–28: apertura de registro al webinar.</p>
+      </div>
+    </div>
+
+    <h3 style="margin-top:32px;">KPI central: Índice de Adopción de Lenguaje</h3>
+    <div class="kpi-grid">
+      <div class="kpi"><b>1 · Menciones de lenguaje propio</b>Comentarios y DMs que usan "mes fantasma", "ruleta", "clínica reactiva", "sistema comercial". Meta: crecimiento semanal. Las frases textuales alimentan webinar y landing.</div>
+      <div class="kpi"><b>2 · Profundidad de conversación</b>Respuestas largas (cuentan su caso) vs. taps. Una historia de su Mes Fantasma vale más que 100 likes.</div>
+      <div class="kpi"><b>3 · Señales de contenido conceptual</b>Guardados y compartidos de los carruseles C1–C4; visualización completa de las secuencias de 3 historias.</div>
+      <div class="kpi"><b>4 · Funnel de validación</b>Registros al webinar · % con rol decisor (pregunta en el formulario) · objeciones recibidas.</div>
+    </div>
+    <p class="section-intro">Criterio de decisión: si en la semana 2 el lenguaje no aparece en comentarios, el problema es el síntoma elegido, no el canal — se ajusta la escena, no el volumen de publicación.</p>
+  </section>
+
+  <!-- 10 LANDING -->
+  <section id="s10">
+    <span class="section-tag">10 · Conversión</span>
+    <h2>Landing del Webinar</h2>
+    <p class="section-intro">Objetivo único: registro a la clase gratuita en vivo. Tráfico tibio desde ambas cuentas. Metas: conversión ≥ 35% · ≥ 60% de registros con rol decisor. La landing usa exactamente los términos que el calentamiento instaló — quien vio el contenido siente que la página "habla su idioma nuevo". Copy completo sección por sección en el documento de validación.</p>
+    <div class="l-outline">
+      <div class="l-row"><span class="n">01</span><span class="l-name">Hero</span><span class="l-goal">"¿Por qué algunas clínicas siempre crecen mientras otras nunca saben cómo será el próximo mes?" + CTA reservar cupo.</span></div>
+      <div class="l-row"><span class="n">02</span><span class="l-name">Pain · El Mes Fantasma</span><span class="l-goal">La escena, no el concepto: "si no puedes explicar por qué baja tu facturación, tampoco puedes explicar por qué sube".</span></div>
+      <div class="l-row"><span class="n">03</span><span class="l-name">Agitación · La Ruleta</span><span class="l-goal">Sin culpar: "a los médicos nos enseñaron medicina — nadie nos enseñó a construir la parte comercial".</span></div>
+      <div class="l-row"><span class="n">04</span><span class="l-name">Qué vas a aprender</span><span class="l-goal">4 promesas: sistema vs. publicidad · Índice de Dependencia · las 4 decisiones · el modelo de Ingeniería Comercial.</span></div>
+      <div class="l-row"><span class="n">05</span><span class="l-name">Filtro ICP</span><span class="l-goal">Para dueños/gerentes. Estudiantes y auxiliares: "comparte el enlace al dueño de tu clínica".</span></div>
+      <div class="l-row"><span class="n">06</span><span class="l-name">Autoridad</span><span class="l-goal">"Una clase de negocio veterinario dictada por un médico veterinario" + comunidad de 190K.</span></div>
+      <div class="l-row"><span class="n">07</span><span class="l-name">Registro final</span><span class="l-goal">Formulario con pregunta de rol (KPI 4) + urgencia honesta: en vivo, con preguntas, grabación por tiempo limitado.</span></div>
+    </div>
+  </section>
+
+  <!-- 11 ROADMAP -->
+  <section id="s11">
+    <span class="section-tag">11 · Estado del proyecto</span>
+    <h2>Roadmap</h2>
+    <div class="road">
+      <div class="road-item"><span class="status done">Completado</span><div><h4>01 · Manifiesto</h4><p>La declaración de la categoría. Documento cerrado.</p></div></div>
+      <div class="road-item"><span class="status done">Completado</span><div><h4>02 · Teoría &amp; Diccionario</h4><p>5 principios + 14 términos (4 en estado "propuesta", pendientes de tu confirmación).</p></div></div>
+      <div class="road-item"><span class="status done">Completado</span><div><h4>03 · Offer Canvas</h4><p>Oferta de implementación guiada diseñada: promesa, mecanismo, entregables, bonos, garantía, precio, escasez, objeciones.</p></div></div>
+      <div class="road-item"><span class="status done">Completado</span><div><h4>04 · Estrategia de Validación</h4><p>Arquitectura narrativa 3 capas, audiencia JTBD, 4 topic clusters, parrilla 4 semanas con carruseles guionizados, KPI de adopción, brief de landing con copy.</p></div></div>
+      <div class="road-item"><span class="status now">En ejecución</span><div><h4>05 · Etapa 1 — Cambiar la conversación</h4><p>Producción y publicación de la serie documental (4 semanas). Requiere: confirmación del enemigo + casos con capturas.</p></div></div>
+      <div class="road-item"><span class="status next">Siguiente</span><div><h4>06 · Guion del webinar + landing en código</h4><p>Guion de 6 pasos (gran mentira → crecimiento accidental → por qué la publicidad no basta → 4 fases → casos → invitación) + build de la landing.</p></div></div>
+      <div class="road-item"><span class="status next">Siguiente</span><div><h4>07 · Framework visual + nombre del método</h4><p>Pieza gráfica oficial de la escalera/fases. Después — y solo después — el nombre, con los 5 criterios de marca.</p></div></div>
+      <div class="road-item"><span class="status next">En cola</span><div><h4>08 · Etapas 3–4 — Cohorte y lanzamiento grande</h4><p>Primera cohorte de 10–20 clínicas para construir prueba → lanzamiento con narrativa validada. Luego: cascada al ecosistema (brandbook, web, paquetes de agencia, Skool, VetAI CRM).</p></div></div>
+    </div>
+  </section>
+
+  <!-- 12 DECISIONES -->
+  <section id="s12">
+    <span class="section-tag">12 · Lo que espera tu confirmación</span>
+    <h2>Decisiones Pendientes</h2>
+    <div class="decision">
+      <h4>D1 · El enemigo público — ✔ Confirmado y ampliado</h4>
+      <p>Decidido: el enemigo no es una cosa sino una <b>cadena causal de 4 eslabones</b> — El Vacío de Formación (GV-15, origen: la universidad no enseña lo comercial) → El Mito del Buen Médico (GV-16, creencia: "la buena medicina se vende sola") → La Ruleta del Voz a Voz (GV-14, mecanismo) → El Mes Fantasma (GV-13, síntoma). Crecimiento Accidental permanece como diagnóstico técnico (GV-01). Regla de tono: la culpa nunca es del médico — es del Vacío; cerrarlo sí es su decisión. Detalle completo en growvet-marca-v2.html §00.</p>
+    </div>
+    <div class="decision">
+      <h4>D2 · Los niveles propuestos del Diccionario — ✔ Confirmado</h4>
+      <p>Clínica Visible (GV-09) y Clínica Escalable (GV-11) aprobados: niveles, comunicación y progresión quedan como están. ⚑ Único punto abierto: "Clínica Visible" colisiona con el nombre de un paquete actual de la agencia — renombrar el paquete o el término antes de publicar la escalera.</p>
+    </div>
+    <div class="decision">
+      <h4>D3 · Casos reales — ✔ Redefinido</h4>
+      <p>Decisión: demostración por comprensión, no por testimonio. El sistema mismo se muestra en piezas intermedias repartidas en las 4 semanas (El Recorrido Invisible, La cuenta que nadie hace, Anatomía de un Motor de Pacientes, Mini-auditoría pública) para que el médico se autodiagnostique: "con razón no estaba vendiendo". El caso de éxito real se reserva como columna vertebral del webinar, narrado como proceso. Detalle en growvet-marca-v2.html §00.</p>
+    </div>
+    <div class="decision">
+      <h4>D4 · Fecha del webinar — ⏸ Diferida por decisión</h4>
+      <p>Se define al cerrar la parrilla final: la fecha aparecerá sola cuando el sistema esté completo. La cuenta regresiva arranca 4 semanas antes de la fecha elegida.</p>
+    </div>
+    <div class="decision">
+      <h4>D5 · Identidad visual — ✔ Dirección decidida · producción en cola</h4>
+      <p>Decisión del equipo: el isotipo orbital (puntos) es el logo. Formalizado como sistema de dos estados — Estado A orbital = logo corporativo (el sistema operando) · Estado B modular = lenguaje gráfico del método (el sistema explicado) — con regla de movimiento: asentarse, nunca girar. Ingeniería aplicada: simetría cardinal, arcos de 54° verificados, lógica de color fija (terracota = el paciente, siempre al Este / al centro). Kit completo de adaptaciones, escala de reducción de 3 niveles, usos incorrectos y checklist de producción en growvet-logo-produccion.html. Pendiente: confirmar C1–C3 para exportar los maestros finales. El nombre del método queda desbloqueado al cerrar esto.</p>
+    </div>
+  </section>
+
+  <!-- 13 MARCA -->
+  <section id="s13">
+    <span class="section-tag">13 · Identidad</span>
+    <h2>Sistema de Marca</h2>
+    <div class="brand-grid">
+      <div class="swatch"><div class="chip" style="background:#15324A;"></div><p><b>Navy</b>#15324A · 70%</p></div>
+      <div class="swatch"><div class="chip" style="background:#F4F7F5;border:1px solid rgba(21,50,74,0.15);"></div><p><b>Paper</b>#F4F7F5 · 20%</p></div>
+      <div class="swatch"><div class="chip" style="background:#5E8B7E;"></div><p><b>Sage</b>#5E8B7E · 8%</p></div>
+      <div class="swatch"><div class="chip" style="background:#E08A4B;"></div><p><b>Terracota</b>#E08A4B · 2%</p></div>
+    </div>
+    <div class="table-scroll">
+    <table>
+      <tr><th>Uso</th><th>Tipografía</th></tr>
+      <tr><td><b>Titulares</b></td><td>Sora (600–800)</td></tr>
+      <tr><td><b>Cuerpo</b></td><td>Plus Jakarta Sans (400–600)</td></tr>
+      <tr><td><b>Datos / etiquetas</b></td><td>IBM Plex Mono (400–500)</td></tr>
+      <tr><td><b>Accesibilidad</b></td><td>Para texto sobre fondo claro usar variantes profundas: Sage Deep #47695D · Terracota Deep #9C4F1F (los tonos originales quedan para fondos, bordes y acentos).</td></tr>
+    </table>
+    </div>
+    <p class="section-intro" style="margin-top:8px;">Identidad visual en exploración (isotipo con 4 direcciones: Núcleo, Emergencia, Operating System, Síntesis). Restricciones activas: legibilidad en tamaño mínimo como requisito duro, y evitar el intercambio de clichés veterinarios por clichés genéricos de SaaS.</p>
+  </section>
+
+  <!-- 14 ARCHIVO -->
+  <section id="s14">
+    <span class="section-tag">14 · Documentos del proyecto</span>
+    <h2>Archivo</h2>
+    <ul class="doc-list">
+      <li><span class="fname">growvet-teoria-diccionario.html</span> Teoría completa + Diccionario con definiciones y funciones.</li>
+      <li><span class="fname">growvet-offer-canvas.html</span> Offer Canvas completo con objeciones mapeadas.</li>
+      <li><span class="fname">growvet-matriz-creencias.html</span> Matriz de creencias original de 10 días (absorbida y ampliada por la estrategia de validación).</li>
+      <li><span class="fname">growvet-estrategia-validacion.html</span> Documento operativo completo: análisis narrativo, JTBD, clusters con hooks, parrilla detallada con carruseles slide a slide, KPI y landing con copy íntegro.</li>
+      <li><span class="fname">growvet-marca-v2.html</span> Auditoría de la identidad v1 + sistema de marca v2 (isotipo, monograma, dispositivo narrativo, stress test) + cadena causal del enemigo (GV-15/16) + redefinición de D3.</li>
+      <li><span class="fname">growvet-logo-produccion.html</span> Logo definitivo: sistema de dos estados (orbital = logo, modular = método), correcciones de ingeniería, kit de adaptaciones completo, escala de reducción, usos incorrectos y checklist de producción.</li>
+      <li><span class="fname">growvet-web-brief.html</span> Brief del sitio one-page + prompt autocontenido para Claude Code (Next.js 15, motion del logo caos→órbita→framework, copy completo por sección).</li>
+      <li><span class="fname">growvet-feeds-setup.html</span> Configuración profesional de los feeds: roles de las 4 cuentas (IG ×2, TikTok, Facebook), bios y perfiles listos, sistema visual del grid 3-3-3, cadencia semanal y protocolo de conexión con decisores.</li>
+      <li><span class="fname">growvet-carruseles-manychat.html</span> Sistema de carruseles con automatización: 8 keywords propietarias, 5 guiones nuevos slide a slide + 3 cierres actualizados, flujos de ManyChat palabra por palabra (entrega con filtro de rol, mini-diagnóstico, registro) y KPIs del funnel automatizado.</li>
+      <li><span class="fname">expediente-growvet.html</span> Este documento — el maestro. Se actualiza con cada decisión.</li>
+    </ul>
+  </section>
+
+  <footer>
+    <p>Expediente GrowVet · Documento maestro v1.0 · Las cinco decisiones de la sección 12 son lo único que separa el proyecto de entrar en ejecución completa de la Etapa 1.</p>
+  </footer>
+
+</div>
+<script>
+document.querySelectorAll('.toc a[data-target]').forEach(function(link){
+  link.addEventListener('click', function(e){
+    e.preventDefault();
+    var el = document.getElementById(link.getAttribute('data-target'));
+    if(el){ el.scrollIntoView({behavior:'smooth', block:'start'}); }
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GrowVet — Teoría &amp; Diccionario Propietario</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#15324A;
+    --paper:#F4F7F5;
+    --sage:#5E8B7E;
+    --sage-deep:#47695D;
+    --terracota:#E08A4B;
+    --terracota-deep:#9C4F1F;
+    --navy-soft: rgba(21,50,74,0.06);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--navy);
+    font-family:'Plus Jakarta Sans', sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:840px;margin:0 auto;padding:64px 24px 96px;}
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--sage-deep);
+    margin-bottom:18px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{content:'';width:24px;height:1px;background:var(--sage);display:inline-block;}
+  h1{
+    font-family:'Sora', sans-serif;
+    font-weight:800;
+    font-size:clamp(32px,5vw,48px);
+    line-height:1.12;
+    margin:0 0 20px;
+    letter-spacing:-0.01em;
+  }
+  .subtitle{
+    font-size:17px;
+    max-width:560px;
+    color:rgba(21,50,74,0.75);
+    margin:0 0 8px;
+  }
+  .manifest-line{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    color:var(--terracota-deep);
+    margin-top:28px;
+    padding-top:20px;
+    border-top:1px solid rgba(21,50,74,0.12);
+  }
+  section{margin-top:80px;}
+  .section-head{margin-bottom:36px;}
+  .section-tag{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--terracota-deep);
+    margin-bottom:10px;
+    display:block;
+  }
+  h2{
+    font-family:'Sora', sans-serif;
+    font-weight:700;
+    font-size:28px;
+    margin:0 0 12px;
+  }
+  .section-intro{color:rgba(21,50,74,0.72);max-width:600px;font-size:15.5px;}
+
+  .principle{
+    display:grid;
+    grid-template-columns:56px 1fr;
+    gap:20px;
+    padding:26px 0;
+    border-top:1px solid rgba(21,50,74,0.1);
+  }
+  .principle-num{
+    font-family:'Sora', sans-serif;
+    font-weight:700;
+    font-size:20px;
+    color:var(--sage-deep);
+  }
+  .principle-title{
+    font-family:'Sora', sans-serif;
+    font-weight:700;
+    font-size:19px;
+    margin:0 0 8px;
+    color:var(--navy);
+  }
+  .principle p{margin:0;font-size:15px;color:rgba(21,50,74,0.78);}
+  .principle a{color:var(--terracota-deep);text-decoration:underline;text-decoration-color:rgba(156,79,31,0.5);text-underline-offset:3px;font-weight:600;}
+  .principle a:hover{text-decoration-color:var(--terracota-deep);}
+
+  .group{margin-top:44px;}
+  .group-title{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:var(--navy);
+    background:var(--navy-soft);
+    display:inline-block;
+    padding:6px 12px;
+    border-radius:3px;
+    margin-bottom:18px;
+  }
+  .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;}
+  @media (max-width:640px){.cards{grid-template-columns:1fr;} .principle{grid-template-columns:40px 1fr;}}
+  .card{
+    background:#fff;
+    border:1px solid rgba(21,50,74,0.1);
+    border-radius:6px;
+    padding:20px 20px 18px;
+    scroll-margin-top:24px;
+  }
+  .card.proposed{border:1px dashed var(--terracota);}
+  .card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:10px;}
+  .code{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    color:var(--sage-deep);
+    letter-spacing:0.04em;
+  }
+  .badge{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10px;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:var(--terracota-deep);
+    border:1px solid var(--terracota-deep);
+    padding:2px 6px;
+    border-radius:3px;
+    white-space:nowrap;
+  }
+  .concept{
+    font-family:'Sora', sans-serif;
+    font-weight:700;
+    font-size:16.5px;
+    margin:0 0 8px;
+  }
+  .def{font-size:14px;color:rgba(21,50,74,0.8);margin:0 0 12px;}
+  .func{
+    font-size:12.5px;
+    color:var(--navy);
+    border-top:1px solid rgba(21,50,74,0.08);
+    padding-top:10px;
+    margin:0;
+  }
+  .func b{color:var(--sage-deep);font-family:'IBM Plex Mono', monospace;font-weight:500;font-size:11px;letter-spacing:0.04em;text-transform:uppercase;display:block;margin-bottom:4px;}
+
+  footer{
+    margin-top:96px;
+    padding-top:32px;
+    border-top:1px solid rgba(21,50,74,0.12);
+    font-size:14px;
+    color:rgba(21,50,74,0.65);
+  }
+  footer .steps{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    color:var(--navy);
+    margin-top:14px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+  footer .steps span{background:var(--navy-soft);padding:5px 10px;border-radius:3px;}
+  footer .steps span.done{background:var(--sage-deep);color:#fff;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="eyebrow">GrowVet — Documento Fundacional 02</div>
+  <h1>Teoría &amp; Diccionario<br>Propietario</h1>
+  <p class="subtitle">El lenguaje que sostiene el manifiesto. Antes de nombrar el método, definimos con qué palabras va a pensar el mercado.</p>
+  <p class="manifest-line">"No creemos que una clínica crezca porque publica más. Creemos que una clínica crece cuando construye un sistema comercial." — Manifiesto GrowVet</p>
+
+  <section id="teoria">
+    <div class="section-head">
+      <span class="section-tag">Parte I</span>
+      <h2>La Teoría GrowVet</h2>
+      <p class="section-intro">Del Crecimiento Comercial Veterinario. Cinco principios que no hablan de anuncios, redes sociales ni herramientas — hablan de cómo interpretamos el negocio.</p>
+    </div>
+
+    <div class="principle">
+      <div class="principle-num">I</div>
+      <div>
+        <p class="principle-title">Una buena medicina no garantiza un crecimiento sostenible.</p>
+        <p>Ser un excelente médico veterinario no es lo mismo que dirigir un negocio que crece de forma predecible. La calidad clínica es la base — pero no genera demanda por sí sola, ni asegura que esa demanda regrese.</p>
+      </div>
+    </div>
+
+    <div class="principle">
+      <div class="principle-num">II</div>
+      <div>
+        <p class="principle-title">El crecimiento sin sistema es crecimiento accidental.</p>
+        <p>Cuando una clínica crece y nadie puede explicar exactamente por qué, ese crecimiento no se puede repetir. Es <a href="#gv-01">Crecimiento Accidental</a>: depende de la suerte, la temporada o el entorno — no de una decisión.</p>
+      </div>
+    </div>
+
+    <div class="principle">
+      <div class="principle-num">III</div>
+      <div>
+        <p class="principle-title">Toda clínica necesita un sistema comercial antes de invertir más en marketing.</p>
+        <p>Invertir en anuncios sin un <a href="#gv-04">Sistema Comercial Veterinario</a> que sostenga la demanda es acelerar el caos, no resolverlo. Primero el sistema. Después la inversión que lo alimenta.</p>
+      </div>
+    </div>
+
+    <div class="principle">
+      <div class="principle-num">IV</div>
+      <div>
+        <p class="principle-title">El marketing amplifica un sistema; no reemplaza su ausencia.</p>
+        <p>La publicidad multiplica lo que ya existe. Si el sistema es débil, el marketing solo produce más ruido y más leads que se pierden. Si el sistema es sólido, lo hace crecer de forma proporcional.</p>
+      </div>
+    </div>
+
+    <div class="principle">
+      <div class="principle-num">V</div>
+      <div>
+        <p class="principle-title">La previsibilidad crea autonomía para el propietario.</p>
+        <p>Cuando el dueño puede anticipar cuántos pacientes llegarán y por qué, deja de necesitar estar presente en cada decisión. Ahí termina una <a href="#gv-10">Clínica Predecible</a> y empieza una <a href="#gv-11">Clínica Escalable</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="diccionario">
+    <div class="section-head">
+      <span class="section-tag">Parte II</span>
+      <h2>El Diccionario Propietario</h2>
+      <p class="section-intro">Doce términos organizados en tres grupos: el diagnóstico, la solución y el camino entre ambos. Este es el activo que nadie puede copiar.</p>
+    </div>
+
+    <div class="group">
+      <span class="group-title">01 — El Diagnóstico</span>
+      <div class="cards">
+        <div class="card" id="gv-01">
+          <div class="card-top"><span class="code">GV-01</span></div>
+          <p class="concept">Crecimiento Accidental</p>
+          <p class="def">Crecimiento que depende del azar, el voz a voz espontáneo o acciones aisladas, sin un sistema repetible detrás.</p>
+          <p class="func"><b>Función</b>El enemigo principal — todo lo que GrowVet existe para eliminar.</p>
+        </div>
+        <div class="card" id="gv-02">
+          <div class="card-top"><span class="code">GV-02</span></div>
+          <p class="concept">Fricción Comercial</p>
+          <p class="def">Cualquier obstáculo — de comunicación, de proceso o de oferta — que reduce la conversión entre el interés de un cliente y la cita agendada.</p>
+          <p class="func"><b>Función</b>Diagnóstico operativo.</p>
+        </div>
+        <div class="card" id="gv-03">
+          <div class="card-top"><span class="code">GV-03</span></div>
+          <p class="concept">Índice de Dependencia</p>
+          <p class="def">Proporción de pacientes que llegan exclusivamente por recomendación espontánea, sin ningún proceso comercial detrás.</p>
+          <p class="func"><b>Función</b>Indicador de riesgo: mientras más alto, más frágil es el crecimiento.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="group">
+      <span class="group-title">02 — La Solución</span>
+      <div class="cards">
+        <div class="card" id="gv-04">
+          <div class="card-top"><span class="code">GV-04</span></div>
+          <p class="concept">Sistema Comercial Veterinario</p>
+          <p class="def">Conjunto de procesos que permite atraer, convertir y fidelizar pacientes de forma consistente, sin depender de un golpe de suerte.</p>
+          <p class="func"><b>Función</b>La solución central — el producto real detrás de cada servicio de GrowVet.</p>
+        </div>
+        <div class="card" id="gv-05">
+          <div class="card-top"><span class="code">GV-05</span></div>
+          <p class="concept">Motor de Pacientes</p>
+          <p class="def">El mecanismo dentro del sistema que genera demanda y la convierte en citas mediante procesos coordinados, no acciones sueltas.</p>
+          <p class="func"><b>Función</b>Mecanismo operativo del sistema.</p>
+        </div>
+        <div class="card" id="gv-06">
+          <div class="card-top"><span class="code">GV-06</span></div>
+          <p class="concept">Oferta Clínica</p>
+          <p class="def">La forma en que una clínica comunica la transformación que ofrece a sus pacientes — no el listado de servicios que presta.</p>
+          <p class="func"><b>Función</b>Posicionamiento frente al mercado.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="group">
+      <span class="group-title">03 — El Camino</span>
+      <div class="cards">
+        <div class="card" id="gv-07">
+          <div class="card-top"><span class="code">GV-07</span></div>
+          <p class="concept">Punto Cero Comercial</p>
+          <p class="def">El momento en que una clínica decide dejar de depender únicamente del voz a voz y empieza, de forma deliberada, a construir un sistema.</p>
+          <p class="func"><b>Función</b>Hito de transformación — el inicio simbólico de todo proceso con GrowVet.</p>
+        </div>
+        <div class="card" id="gv-08">
+          <div class="card-top"><span class="code">GV-08</span></div>
+          <p class="concept">Clínica Reactiva</p>
+          <p class="def">Clínica que responde a la falta de pacientes con promociones o acciones puntuales, sin un proceso que las sostenga.</p>
+          <p class="func"><b>Función</b>Punto de partida en la escalera de evolución.</p>
+        </div>
+        <div class="card proposed" id="gv-09">
+          <div class="card-top"><span class="code">GV-09</span><span class="badge">Propuesta</span></div>
+          <p class="concept">Clínica Visible</p>
+          <p class="def">Clínica ya reconocida en su zona, pero que sigue dependiendo del entorno — ubicación, temporada, voz a voz — más que de un sistema propio.</p>
+          <p class="func"><b>Función</b>Etapa intermedia: visibilidad sin previsibilidad.</p>
+        </div>
+        <div class="card" id="gv-10">
+          <div class="card-top"><span class="code">GV-10</span></div>
+          <p class="concept">Clínica Predecible</p>
+          <p class="def">Clínica que opera con procesos medibles y puede anticipar, con razonable certeza, cómo será su próximo mes.</p>
+          <p class="func"><b>Función</b>El punto de llegada del sistema — donde el crecimiento deja de ser accidental.</p>
+        </div>
+        <div class="card proposed" id="gv-11">
+          <div class="card-top"><span class="code">GV-11</span><span class="badge">Propuesta</span></div>
+          <p class="concept">Clínica Escalable</p>
+          <p class="def">Clínica que puede delegar, abrir nuevas sedes o invertir con base en un sistema que funciona sin depender de una sola persona.</p>
+          <p class="func"><b>Función</b>Horizonte de madurez — la autonomía completa del propietario.</p>
+        </div>
+        <div class="card" id="gv-12">
+          <div class="card-top"><span class="code">GV-12</span></div>
+          <p class="concept">Capacidad Comercial Instalada</p>
+          <p class="def">Nivel de preparación real de una clínica para crecer sin deteriorar la experiencia del paciente ni saturar al equipo.</p>
+          <p class="func"><b>Función</b>Medida de escalamiento.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Dos términos — <b>Clínica Visible</b> y <b>Clínica Escalable</b> (marcados "Propuesta") — no estaban en tu lista original. Los añadí para que el diccionario cubra los 4 niveles de la escalera, no solo 2. Quedan a tu confirmación.</p>
+    <p>Con esto cerrado, el mapa completo queda así:</p>
+    <div class="steps">
+      <span class="done">01 · Manifiesto</span>
+      <span class="done">02 · Teoría &amp; Diccionario</span>
+      <span>03 · Framework visual</span>
+      <span>04 · Nombre del método</span>
+      <span>05 · Cascada al ecosistema</span>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>

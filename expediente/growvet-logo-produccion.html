@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GrowVet — Logo · Sistema de Producción</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#15324A; --paper:#F4F7F5; --sage:#5E8B7E; --sage-deep:#47695D;
+    --terracota:#E08A4B; --terracota-deep:#9C4F1F;
+    --navy-soft: rgba(21,50,74,0.06);
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; background:var(--paper); color:var(--navy);
+    font-family:'Plus Jakarta Sans', sans-serif; line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:940px;margin:0 auto;padding:56px 22px 90px;}
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace; font-size:12px; letter-spacing:0.14em;
+    text-transform:uppercase; color:var(--sage-deep); margin-bottom:16px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{content:'';width:24px;height:1px;background:var(--sage);display:inline-block;}
+  h1{
+    font-family:'Sora', sans-serif; font-weight:800; font-size:clamp(30px,4.5vw,44px);
+    line-height:1.15; margin:0 0 14px; letter-spacing:-0.01em;
+  }
+  .subtitle{font-size:16px;max-width:680px;color:rgba(21,50,74,0.78);margin:0 0 6px;}
+
+  section{margin-top:76px;}
+  .section-tag{
+    font-family:'IBM Plex Mono', monospace; font-size:12px; letter-spacing:0.1em;
+    text-transform:uppercase; color:var(--terracota-deep); margin-bottom:10px; display:block;
+  }
+  h2{font-family:'Sora', sans-serif;font-weight:700;font-size:26px;margin:0 0 10px;}
+  h3{font-family:'Sora', sans-serif;font-weight:700;font-size:17px;margin:0 0 8px;}
+  .section-intro{color:rgba(21,50,74,0.72);font-size:15px;max-width:680px;margin:0 0 22px;}
+
+  .insight{
+    background:#fff; border-left:3px solid var(--terracota); border-radius:0 8px 8px 0;
+    padding:20px 24px; margin:20px 0;
+  }
+  .insight p{margin:0 0 10px;font-size:14.5px;}
+  .insight p:last-child{margin:0;}
+  .insight .big{font-family:'Sora', sans-serif;font-weight:700;font-size:16.5px;}
+
+  .stage{background:#fff;border:1px solid rgba(21,50,74,0.1);border-radius:10px;padding:30px;display:flex;align-items:center;justify-content:center;gap:30px;flex-wrap:wrap;margin:18px 0;}
+  .stage.navy-bg{background:var(--navy);border-color:var(--navy);}
+  .stage-label{font-family:'IBM Plex Mono', monospace;font-size:10.5px;letter-spacing:0.06em;text-transform:uppercase;color:rgba(21,50,74,0.6);text-align:center;margin-top:8px;}
+  .stage.navy-bg .stage-label{color:rgba(244,247,245,0.7);}
+
+  .duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0;}
+  @media (max-width:720px){.duo{grid-template-columns:1fr;}}
+  .state-card{background:#fff;border:1px solid rgba(21,50,74,0.1);border-radius:10px;padding:24px;text-align:center;}
+  .state-card.primary{border:2px solid var(--sage-deep);}
+  .state-card .s-role{font-family:'IBM Plex Mono', monospace;font-size:10.5px;letter-spacing:0.06em;text-transform:uppercase;color:var(--terracota-deep);display:block;margin-bottom:10px;text-align:left;}
+  .state-card h4{font-family:'Sora', sans-serif;font-weight:700;font-size:16px;margin:12px 0 6px;text-align:left;}
+  .state-card p{margin:0;font-size:13px;color:rgba(21,50,74,0.78);text-align:left;}
+  .state-card .m-stage{height:140px;display:flex;align-items:center;justify-content:center;}
+
+  .fixes{background:#fff;border:1px solid rgba(21,50,74,0.1);border-radius:8px;padding:22px 24px;margin:18px 0;}
+  .fixes ol{margin:0;padding-left:18px;font-size:14px;color:rgba(21,50,74,0.85);}
+  .fixes li{margin-bottom:10px;}
+  .fixes li b{color:var(--navy);}
+
+  .grid-kit{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:18px 0;}
+  @media (max-width:720px){.grid-kit{grid-template-columns:1fr;}}
+  .kit-card{background:#fff;border:1px solid rgba(21,50,74,0.1);border-radius:10px;padding:22px;}
+  .kit-card h4{font-family:'Sora', sans-serif;font-weight:700;font-size:14.5px;margin:0 0 4px;}
+  .kit-card .k-use{font-family:'IBM Plex Mono', monospace;font-size:10.5px;color:var(--sage-deep);display:block;margin-bottom:14px;}
+  .kit-stage{display:flex;align-items:center;justify-content:center;gap:20px;flex-wrap:wrap;min-height:110px;}
+  .kit-stage.dark{background:var(--navy);border-radius:8px;padding:16px;}
+
+  .reduction{background:#fff;border:1px solid rgba(21,50,74,0.1);border-radius:10px;padding:26px;margin:18px 0;}
+  .red-row{display:flex;align-items:flex-end;gap:30px;flex-wrap:wrap;justify-content:center;}
+  .red-item{text-align:center;}
+  .red-item p{margin:8px 0 0;font-family:'IBM Plex Mono', monospace;font-size:10px;color:rgba(21,50,74,0.6);max-width:110px;}
+
+  .lockup-name{font-family:'Sora', sans-serif;letter-spacing:0.015em;line-height:1;}
+  .lockup-name .grow{font-weight:800;color:var(--navy);}
+  .lockup-name .vet{font-weight:800;color:var(--sage-deep);}
+  .lockup-cat{font-family:'IBM Plex Mono', monospace;letter-spacing:0.16em;text-transform:uppercase;color:var(--navy);opacity:0.75;}
+
+  table{width:100%;border-collapse:collapse;background:#fff;border:1px solid rgba(21,50,74,0.1);border-radius:8px;overflow:hidden;font-size:13.5px;}
+  th{
+    font-family:'IBM Plex Mono', monospace;font-size:11px;letter-spacing:0.05em;text-transform:uppercase;
+    text-align:left;padding:12px 14px;background:var(--navy);color:#fff;font-weight:500;
+  }
+  td{padding:12px 14px;border-top:1px solid rgba(21,50,74,0.08);vertical-align:top;color:rgba(21,50,74,0.85);}
+  td b{color:var(--navy);}
+  .table-scroll{overflow-x:auto;margin:16px 0;}
+
+  .donts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:18px 0;}
+  @media (max-width:640px){.donts{grid-template-columns:1fr;}}
+  .dont{background:#fff;border:1px solid rgba(21,50,74,0.1);border-radius:8px;padding:14px 16px;font-size:13px;color:rgba(21,50,74,0.85);}
+  .dont b{color:var(--terracota-deep);font-family:'IBM Plex Mono', monospace;font-size:11px;text-transform:uppercase;letter-spacing:0.04em;display:block;margin-bottom:4px;}
+
+  .decision{
+    border:2px dashed var(--terracota-deep);border-radius:8px;padding:20px 22px;
+    background:rgba(224,138,75,0.05);margin:14px 0;
+  }
+  .decision h4{font-family:'Sora', sans-serif;font-weight:700;font-size:15px;margin:0 0 6px;}
+  .decision p{margin:0;font-size:13.5px;color:rgba(21,50,74,0.85);}
+
+  footer{
+    margin-top:84px;padding-top:28px;border-top:1px solid rgba(21,50,74,0.12);
+    font-size:13px;color:rgba(21,50,74,0.6);
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="eyebrow">GrowVet — Logo · Decisión final y sistema de producción</div>
+  <h1>Un sistema, dos estados</h1>
+  <p class="subtitle">La observación sobre la elección del equipo, la ingeniería que convierte la órbita en sistema, y el kit completo de adaptaciones para pasar a producción.</p>
+
+  <!-- 00 OBSERVACION -->
+  <section id="obs">
+    <span class="section-tag">00 · La observación</span>
+    <h2>Por qué tu instinto y mi crítica no se contradicen</h2>
+    <p class="section-intro">Mi objeción a la órbita nunca fue a los puntos — fue a las señales de azar en la ejecución v1: arcos partidos e irregulares, puntos de tamaños desiguales, elementos sin posición fija. Eso es lo que hacía que se leyera como ruleta.</p>
+    <div class="insight">
+      <p class="big">Una ruleta es un círculo donde nada tiene lugar fijo. Un sistema orbital es un círculo donde todo lo tiene.</p>
+      <p>Los planetas no se mueven al azar: son el sistema más predecible del universo. Si la órbita se dibuja con disciplina de ingeniería — simetría cardinal perfecta, radios constantes, cuatro puntos en posiciones fijas (las 4 fases), un solo acento con significado — deja de leerse como azar y se lee como <b>mecanismo</b>: brújula, reloj, sistema. La elección del equipo es correcta; lo que necesitaba era ingeniería, no reemplazo.</p>
+      <p>Y tu lectura une las dos propuestas mejor de lo que yo las había separado: <b>son el mismo sistema en dos estados.</b> Los puntos en órbita = el sistema operando (en movimiento). Los módulos en retícula = el sistema explicado (organizado). Queda una sola imagen definida — la orbital es el logo — y la modular no se pierde: se convierte en el lenguaje gráfico del método.</p>
+    </div>
+  </section>
+
+  <!-- 01 EL ISOTIPO -->
+  <section id="mark">
+    <span class="section-tag">01 · El isotipo definitivo</span>
+    <h2>La órbita, con ingeniería</h2>
+    <div class="stage">
+      <div>
+        <svg width="180" height="180" viewBox="0 0 100 100" role="img" aria-label="Isotipo GrowVet definitivo">
+          <path d="M 80.43 40.11 A 32 32 0 0 0 59.89 19.57" fill="none" stroke="#15324A" stroke-width="5.5" stroke-linecap="round"/>
+          <path d="M 40.11 19.57 A 32 32 0 0 0 19.57 40.11" fill="none" stroke="#15324A" stroke-width="5.5" stroke-linecap="round"/>
+          <path d="M 19.57 59.89 A 32 32 0 0 0 40.11 80.43" fill="none" stroke="#15324A" stroke-width="5.5" stroke-linecap="round"/>
+          <path d="M 59.89 80.43 A 32 32 0 0 0 80.43 59.89" fill="none" stroke="#15324A" stroke-width="5.5" stroke-linecap="round"/>
+          <circle cx="50" cy="18" r="6.5" fill="#5E8B7E"/>
+          <circle cx="50" cy="82" r="6.5" fill="#5E8B7E"/>
+          <circle cx="18" cy="50" r="6.5" fill="#15324A"/>
+          <circle cx="82" cy="50" r="6.5" fill="#E08A4B"/>
+          <circle cx="50" cy="50" r="13" fill="#15324A"/>
+        </svg>
+        <p class="stage-label">Isotipo · estado en movimiento</p>
+      </div>
+    </div>
+
+    <h3>Correcciones de ingeniería vs. la versión actual</h3>
+    <div class="fixes">
+      <ol>
+        <li><b>Simetría cardinal exacta.</b> Los 4 satélites quedan fijos en Norte, Sur, Este y Oeste (las 4 fases del método). En la v1 las posiciones y distancias variaban — esa irregularidad es lo que susurraba "azar".</li>
+        <li><b>Tamaños unificados.</b> Satélites idénticos (v1 tenía el punto Oeste más pequeño que los demás). En un sistema, ningún proceso es decorativo.</li>
+        <li><b>Radios y ángulos constantes.</b> Los 4 arcos son segmentos idénticos del mismo círculo (54° cada uno), con respiros iguales alrededor de cada satélite. El ojo percibe el ritmo aunque no lo mida.</li>
+        <li><b>Lógica de color fija.</b> Núcleo navy = la inteligencia que coordina. Norte y Sur sage = los procesos (salud, crecimiento). Oeste navy = la estructura. <b>Este terracota = el paciente</b> — la señal viva siempre entra por donde termina la lectura. El terracota nunca cambia de posición: es propiedad de marca.</li>
+        <li><b>El círculo nunca se cierra.</b> Los arcos siempre son segmentos con respiro — un círculo cerrado con puntos vuelve a ser ruleta. Esta es regla dura del sistema.</li>
+        <li><b>Descriptor confirmado.</b> "Ingeniería Comercial Veterinaria" ya integrado en la v1.5 del equipo — correcto, se mantiene. "Sistemas que transforman clínicas" sobrevive como frase de apoyo en web, nunca dentro del logo.</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 02 LOS DOS ESTADOS -->
+  <section id="estados">
+    <span class="section-tag">02 · Los dos estados</span>
+    <h2>Movimiento y orden: el mismo sistema</h2>
+    <p class="section-intro">Tu intuición, formalizada. Cinco elementos idénticos en ambos estados — y el terracota cuenta la historia: en movimiento, el paciente <i>entra</i> al sistema (satélite Este); organizado, el paciente está <i>en el centro</i> del sistema. Esa es la promesa de GrowVet dibujada.</p>
+    <div class="duo">
+      <div class="state-card primary">
+        <span class="s-role">Estado A · En movimiento — EL LOGO</span>
+        <div class="m-stage">
+          <svg width="120" height="120" viewBox="0 0 100 100">
+            <path d="M 80.43 40.11 A 32 32 0 0 0 59.89 19.57" fill="none" stroke="#15324A" stroke-width="5.5" stroke-linecap="round"/>
+            <path d="M 40.11 19.57 A 32 32 0 0 0 19.57 40.11" fill="none" stroke="#15324A" stroke-width="5.5" stroke-linecap="round"/>
+            <path d="M 19.57 59.89 A 32 32 0 0 0 40.11 80.43" fill="none" stroke="#15324A" stroke-width="5.5" stroke-linecap="round"/>
+            <path d="M 59.89 80.43 A 32 32 0 0 0 80.43 59.89" fill="none" stroke="#15324A" stroke-width="5.5" stroke-linecap="round"/>
+            <circle cx="50" cy="18" r="6.5" fill="#5E8B7E"/>
+            <circle cx="50" cy="82" r="6.5" fill="#5E8B7E"/>
+            <circle cx="18" cy="50" r="6.5" fill="#15324A"/>
+            <circle cx="82" cy="50" r="6.5" fill="#E08A4B"/>
+            <circle cx="50" cy="50" r="13" fill="#15324A"/>
+          </svg>
+        </div>
+        <h4>El sistema operando</h4>
+        <p>Identidad corporativa: logo, avatares, papelería, firma, uniformes, fachada. Es la única imagen que representa a GrowVet. El paciente (terracota) entrando al sistema.</p>
+      </div>
+      <div class="state-card">
+        <span class="s-role">Estado B · Organizado — EL MÉTODO</span>
+        <div class="m-stage">
+          <svg width="120" height="120" viewBox="0 0 100 100">
+            <rect x="14" y="14" width="32" height="32" rx="9" fill="#15324A"/>
+            <rect x="54" y="14" width="32" height="32" rx="9" fill="#5E8B7E"/>
+            <rect x="14" y="54" width="32" height="32" rx="9" fill="#5E8B7E"/>
+            <rect x="54" y="54" width="32" height="32" rx="9" fill="#15324A"/>
+            <circle cx="50" cy="50" r="9" fill="#E08A4B"/>
+          </svg>
+        </div>
+        <h4>El sistema explicado</h4>
+        <p>Lenguaje gráfico del método: diagramas de las 4 fases, slides del webinar, workbooks, framework visual del Expediente. Nunca sustituye al logo. El paciente (terracota) en el centro del sistema.</p>
+      </div>
+    </div>
+    <div class="insight">
+      <p class="big">Regla de movimiento (para la firma animada)</p>
+      <p>Los puntos <b>nunca rotan en círculo continuo</b> — eso es la ruleta. El movimiento de marca es el tránsito entre estados: los satélites viajan por sus arcos y se asientan en los módulos (A→B) al explicar el método, o los módulos se despliegan a órbita (B→A) al mostrar el sistema en acción. Aperturas de reels, intro del webinar, loader de la web: siempre asentándose, nunca girando.</p>
+    </div>
+  </section>
+
+  <!-- 03 KIT -->
+  <section id="kit">
+    <span class="section-tag">03 · Kit de adaptaciones</span>
+    <h2>Todo lo que producción necesita</h2>
+
+    <div class="grid-kit">
+      <div class="kit-card">
+        <h4>Lockup horizontal (principal)</h4>
+        <span class="k-use">Web, documentos, firma de correo, fachada</span>
+        <div class="kit-stage">
+          <svg width="64" height="64" viewBox="0 0 100 100">
+            <path d="M 80.43 40.11 A 32 32 0 0 0 59.89 19.57" fill="none" stroke="#15324A" stroke-width="5.5" stroke-linecap="round"/>
+            <path d="M 40.11 19.57 A 32 32 0 0 0 19.57 40.11" fill="none" stroke="#15324A" stroke-width="5.5" stroke-linecap="round"/>
+            <path d="M 19.57 59.89 A 32 32 0 0 0 40.11 80.43" fill="none" stroke="#15324A" stroke-width="5.5" stroke-linecap="round"/>
+            <path d="M 59.89 80.43 A 32 32 0 0 0 80.43 59.89" fill="none" stroke="#15324A" stroke-width="5.5" stroke-linecap="round"/>
+            <circle cx="50" cy="18" r="6.5" fill="#5E8B7E"/><circle cx="50" cy="82" r="6.5" fill="#5E8B7E"/>
+            <circle cx="18" cy="50" r="6.5" fill="#15324A"/><circle cx="82" cy="50" r="6.5" fill="#E08A4B"/>
+            <circle cx="50" cy="50" r="13" fill="#15324A"/>
+          </svg>
+          <div style="text-align:left;">
+            <div class="lockup-name" style="font-size:30px;"><span class="grow">GROW</span><span class="vet">VET</span></div>
+            <div class="lockup-cat" style="font-size:8.5px;margin-top:5px;">Ingeniería Comercial Veterinaria</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="kit-card">
+        <h4>Lockup vertical (apilado)</h4>
+        <span class="k-use">Avatar cuadrado, sello, empaques, splash</span>
+        <div class="kit-stage">
+          <div style="text-align:center;">
+            <svg width="58" height="58" viewBox="0 0 100 100">
+              <path d="M 80.43 40.11 A 32 32 0 0 0 59.89 19.57" fill="none" stroke="#15324A" stroke-width="5.5" stroke-linecap="round"/>
+              <path d="M 40.11 19.57 A 32 32 0 0 0 19.57 40.11" fill="none" stroke="#15324A" stroke-width="5.5" stroke-linecap="round"/>
+              <path d="M 19.57 59.89 A 32 32 0 0 0 40.11 80.43" fill="none" stroke="#15324A" stroke-width="5.5" stroke-linecap="round"/>
+              <path d="M 59.89 80.43 A 32 32 0 0 0 80.43 59.89" fill="none" stroke="#15324A" stroke-width="5.5" stroke-linecap="round"/>
+              <circle cx="50" cy="18" r="6.5" fill="#5E8B7E"/><circle cx="50" cy="82" r="6.5" fill="#5E8B7E"/>
+              <circle cx="18" cy="50" r="6.5" fill="#15324A"/><circle cx="82" cy="50" r="6.5" fill="#E08A4B"/>
+              <circle cx="50" cy="50" r="13" fill="#15324A"/>
+            </svg>
+            <div class="lockup-name" style="font-size:22px;margin-top:8px;"><span class="grow">GROW</span><span class="vet">VET</span></div>
+            <div class="lockup-cat" style="font-size:7px;margin-top:4px;">Ingeniería Comercial Veterinaria</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="kit-card">
+        <h4>Negativo (sobre navy)</h4>
+        <span class="k-use">Fondos oscuros, video, cierre de reels</span>
+        <div class="kit-stage dark">
+          <svg width="64" height="64" viewBox="0 0 100 100">
+            <path d="M 80.43 40.11 A 32 32 0 0 0 59.89 19.57" fill="none" stroke="#F4F7F5" stroke-width="5.5" stroke-linecap="round"/>
+            <path d="M 40.11 19.57 A 32 32 0 0 0 19.57 40.11" fill="none" stroke="#F4F7F5" stroke-width="5.5" stroke-linecap="round"/>
+            <path d="M 19.57 59.89 A 32 32 0 0 0 40.11 80.43" fill="none" stroke="#F4F7F5" stroke-width="5.5" stroke-linecap="round"/>
+            <path d="M 59.89 80.43 A 32 32 0 0 0 80.43 59.89" fill="none" stroke="#F4F7F5" stroke-width="5.5" stroke-linecap="round"/>
+            <circle cx="50" cy="18" r="6.5" fill="#5E8B7E"/><circle cx="50" cy="82" r="6.5" fill="#5E8B7E"/>
+            <circle cx="18" cy="50" r="6.5" fill="#F4F7F5"/><circle cx="82" cy="50" r="6.5" fill="#E08A4B"/>
+            <circle cx="50" cy="50" r="13" fill="#F4F7F5"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="kit-card">
+        <h4>Una tinta (navy) y grises</h4>
+        <span class="k-use">Sellos, fax médico, grabado, documentos legales</span>
+        <div class="kit-stage">
+          <svg width="60" height="60" viewBox="0 0 100 100">
+            <path d="M 80.43 40.11 A 32 32 0 0 0 59.89 19.57" fill="none" stroke="#15324A" stroke-width="5.5" stroke-linecap="round"/>
+            <path d="M 40.11 19.57 A 32 32 0 0 0 19.57 40.11" fill="none" stroke="#15324A" stroke-width="5.5" stroke-linecap="round"/>
+            <path d="M 19.57 59.89 A 32 32 0 0 0 40.11 80.43" fill="none" stroke="#15324A" stroke-width="5.5" stroke-linecap="round"/>
+            <path d="M 59.89 80.43 A 32 32 0 0 0 80.43 59.89" fill="none" stroke="#15324A" stroke-width="5.5" stroke-linecap="round"/>
+            <circle cx="50" cy="18" r="6.5" fill="#15324A"/><circle cx="50" cy="82" r="6.5" fill="#15324A"/>
+            <circle cx="18" cy="50" r="6.5" fill="#15324A"/><circle cx="82" cy="50" r="6.5" fill="#15324A"/>
+            <circle cx="50" cy="50" r="13" fill="#15324A"/>
+          </svg>
+          <svg width="60" height="60" viewBox="0 0 100 100">
+            <path d="M 80.43 40.11 A 32 32 0 0 0 59.89 19.57" fill="none" stroke="#8b969e" stroke-width="5.5" stroke-linecap="round"/>
+            <path d="M 40.11 19.57 A 32 32 0 0 0 19.57 40.11" fill="none" stroke="#8b969e" stroke-width="5.5" stroke-linecap="round"/>
+            <path d="M 19.57 59.89 A 32 32 0 0 0 40.11 80.43" fill="none" stroke="#8b969e" stroke-width="5.5" stroke-linecap="round"/>
+            <path d="M 59.89 80.43 A 32 32 0 0 0 80.43 59.89" fill="none" stroke="#8b969e" stroke-width="5.5" stroke-linecap="round"/>
+            <circle cx="50" cy="18" r="6.5" fill="#8b969e"/><circle cx="50" cy="82" r="6.5" fill="#8b969e"/>
+            <circle cx="18" cy="50" r="6.5" fill="#8b969e"/><circle cx="82" cy="50" r="6.5" fill="#555f66"/>
+            <circle cx="50" cy="50" r="13" fill="#555f66"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="kit-card">
+        <h4>Avatar circular (Instagram)</h4>
+        <span class="k-use">@growvet y @medvetpractica — el hábitat principal</span>
+        <div class="kit-stage">
+          <div style="width:86px;height:86px;border-radius:50%;background:#fff;border:1px solid rgba(21,50,74,0.15);display:flex;align-items:center;justify-content:center;">
+            <svg width="62" height="62" viewBox="0 0 100 100">
+              <path d="M 80.43 40.11 A 32 32 0 0 0 59.89 19.57" fill="none" stroke="#15324A" stroke-width="5.5" stroke-linecap="round"/>
+              <path d="M 40.11 19.57 A 32 32 0 0 0 19.57 40.11" fill="none" stroke="#15324A" stroke-width="5.5" stroke-linecap="round"/>
+              <path d="M 19.57 59.89 A 32 32 0 0 0 40.11 80.43" fill="none" stroke="#15324A" stroke-width="5.5" stroke-linecap="round"/>
+              <path d="M 59.89 80.43 A 32 32 0 0 0 80.43 59.89" fill="none" stroke="#15324A" stroke-width="5.5" stroke-linecap="round"/>
+              <circle cx="50" cy="18" r="6.5" fill="#5E8B7E"/><circle cx="50" cy="82" r="6.5" fill="#5E8B7E"/>
+              <circle cx="18" cy="50" r="6.5" fill="#15324A"/><circle cx="82" cy="50" r="6.5" fill="#E08A4B"/>
+              <circle cx="50" cy="50" r="13" fill="#15324A"/>
+            </svg>
+          </div>
+          <div style="width:86px;height:86px;border-radius:50%;background:#15324A;display:flex;align-items:center;justify-content:center;">
+            <svg width="62" height="62" viewBox="0 0 100 100">
+              <path d="M 80.43 40.11 A 32 32 0 0 0 59.89 19.57" fill="none" stroke="#F4F7F5" stroke-width="5.5" stroke-linecap="round"/>
+              <path d="M 40.11 19.57 A 32 32 0 0 0 19.57 40.11" fill="none" stroke="#F4F7F5" stroke-width="5.5" stroke-linecap="round"/>
+              <path d="M 19.57 59.89 A 32 32 0 0 0 40.11 80.43" fill="none" stroke="#F4F7F5" stroke-width="5.5" stroke-linecap="round"/>
+              <path d="M 59.89 80.43 A 32 32 0 0 0 80.43 59.89" fill="none" stroke="#F4F7F5" stroke-width="5.5" stroke-linecap="round"/>
+              <circle cx="50" cy="18" r="6.5" fill="#5E8B7E"/><circle cx="50" cy="82" r="6.5" fill="#5E8B7E"/>
+              <circle cx="18" cy="50" r="6.5" fill="#F4F7F5"/><circle cx="82" cy="50" r="6.5" fill="#E08A4B"/>
+              <circle cx="50" cy="50" r="13" fill="#F4F7F5"/>
+            </svg>
+          </div>
+        </div>
+        <p style="font-size:12px;color:rgba(21,50,74,0.7);margin-top:12px;">La forma orbital vive naturalmente dentro del recorte circular de Instagram — ventaja que la retícula no tenía.</p>
+      </div>
+
+      <div class="kit-card">
+        <h4>App icon (VetAI CRM, futuro)</h4>
+        <span class="k-use">iOS/Android, PWA, escritorio</span>
+        <div class="kit-stage">
+          <div style="width:84px;height:84px;border-radius:20px;background:#15324A;display:flex;align-items:center;justify-content:center;">
+            <svg width="56" height="56" viewBox="0 0 100 100">
+              <circle cx="50" cy="18" r="8" fill="#5E8B7E"/><circle cx="50" cy="82" r="8" fill="#5E8B7E"/>
+              <circle cx="18" cy="50" r="8" fill="#F4F7F5"/><circle cx="82" cy="50" r="8" fill="#E08A4B"/>
+              <circle cx="50" cy="50" r="15" fill="#F4F7F5"/>
+            </svg>
+          </div>
+        </div>
+        <p style="font-size:12px;color:rgba(21,50,74,0.7);margin-top:12px;">En icono de app los arcos se eliminan y los puntos crecen: máxima lectura en la parrilla del teléfono.</p>
+      </div>
+    </div>
+
+    <h3 style="margin-top:30px;">Escala de reducción — tres niveles definidos</h3>
+    <p class="section-intro">La prueba de reducción de tu brandbook muestra el problema real: a 24 px los arcos se empastan y a 16 px desaparecen. La solución no es forzar el logo completo: es definir qué versión vive en cada rango.</p>
+    <div class="reduction">
+      <div class="red-row">
+        <div class="red-item">
+          <svg width="96" height="96" viewBox="0 0 100 100">
+            <path d="M 80.43 40.11 A 32 32 0 0 0 59.89 19.57" fill="none" stroke="#15324A" stroke-width="5.5" stroke-linecap="round"/>
+            <path d="M 40.11 19.57 A 32 32 0 0 0 19.57 40.11" fill="none" stroke="#15324A" stroke-width="5.5" stroke-linecap="round"/>
+            <path d="M 19.57 59.89 A 32 32 0 0 0 40.11 80.43" fill="none" stroke="#15324A" stroke-width="5.5" stroke-linecap="round"/>
+            <path d="M 59.89 80.43 A 32 32 0 0 0 80.43 59.89" fill="none" stroke="#15324A" stroke-width="5.5" stroke-linecap="round"/>
+            <circle cx="50" cy="18" r="6.5" fill="#5E8B7E"/><circle cx="50" cy="82" r="6.5" fill="#5E8B7E"/>
+            <circle cx="18" cy="50" r="6.5" fill="#15324A"/><circle cx="82" cy="50" r="6.5" fill="#E08A4B"/>
+            <circle cx="50" cy="50" r="13" fill="#15324A"/>
+          </svg>
+          <p>≥ 48 px · Completo (arcos + satélites + núcleo)</p>
+        </div>
+        <div class="red-item">
+          <svg width="32" height="32" viewBox="0 0 100 100">
+            <circle cx="50" cy="16" r="9" fill="#5E8B7E"/><circle cx="50" cy="84" r="9" fill="#5E8B7E"/>
+            <circle cx="16" cy="50" r="9" fill="#15324A"/><circle cx="84" cy="50" r="9" fill="#E08A4B"/>
+            <circle cx="50" cy="50" r="16" fill="#15324A"/>
+          </svg>
+          <p>24–48 px · Sin arcos, satélites crecidos (favicon grande, apps)</p>
+        </div>
+        <div class="red-item">
+          <svg width="16" height="16" viewBox="0 0 100 100">
+            <circle cx="42" cy="50" r="22" fill="#15324A"/>
+            <circle cx="82" cy="50" r="12" fill="#E08A4B"/>
+          </svg>
+          <p>≤ 24 px · Mínimo: núcleo + paciente (favicon 16px, marca de agua)</p>
+        </div>
+      </div>
+    </div>
+
+    <h3 style="margin-top:30px;">Área de respeto y mínimos</h3>
+    <div class="table-scroll">
+    <table>
+      <tr><th>Regla</th><th>Especificación</th></tr>
+      <tr><td><b>Área de respeto</b></td><td>1× el diámetro del núcleo (2r) libre en los 4 costados del lockup. Nada entra a esa zona: ni texto, ni fotos, ni bordes.</td></tr>
+      <tr><td><b>Mínimo digital</b></td><td>Lockup horizontal: 120 px de ancho. Isotipo completo: 48 px. Debajo, cambiar de nivel en la escala de reducción.</td></tr>
+      <tr><td><b>Mínimo impreso</b></td><td>Lockup: 30 mm de ancho. Isotipo completo: 12 mm. Sello una tinta: sin mínimo (versión simplificada).</td></tr>
+      <tr><td><b>Fondos fotográficos</b></td><td>Siempre dentro de contenedor (círculo paper o pastilla navy) — el logo nunca flota directo sobre fotografía.</td></tr>
+      <tr><td><b>Wordmark</b></td><td>Sora ExtraBold. GROW en navy #15324A · VET en sage profundo #47695D (el sage claro #5E8B7E queda para los satélites, no para texto). Descriptor en IBM Plex Mono, tracking 0.16em.</td></tr>
+    </table>
+    </div>
+  </section>
+
+  <!-- 04 DONTS -->
+  <section id="donts">
+    <span class="section-tag">04 · Usos incorrectos</span>
+    <h2>Lo que nunca se hace</h2>
+    <div class="donts">
+      <div class="dont"><b>No rotar en continuo</b>La animación de giro perpetuo convierte el sistema en ruleta — exactamente el enemigo. El movimiento de marca es asentarse, no girar.</div>
+      <div class="dont"><b>No cerrar el círculo</b>Los arcos siempre son segmentos con respiro. Un anillo cerrado + puntos = ruleta de casino.</div>
+      <div class="dont"><b>No mover el terracota</b>El paciente entra por el Este (logo) o vive en el centro (método). Nunca en otra posición, nunca dos terracotas.</div>
+      <div class="dont"><b>No añadir satélites</b>Cuatro fases, cuatro puntos. Un quinto punto rompe el significado del sistema.</div>
+      <div class="dont"><b>No usar el estado B como logo</b>La retícula modular es lenguaje del método (diagramas, slides), nunca firma corporativa.</div>
+      <div class="dont"><b>No degradados ni sombras</b>Colores planos de la paleta. La profundidad la da la composición, no los efectos.</div>
+      <div class="dont"><b>No recolorear fuera de paleta</b>Navy, paper, sage, terracota (+ sage profundo para texto). Nada más.</div>
+      <div class="dont"><b>No deformar ni inclinar</b>Proporciones bloqueadas. El isotipo se escala, jamás se estira.</div>
+    </div>
+  </section>
+
+  <!-- 05 PRODUCCION -->
+  <section id="prod">
+    <span class="section-tag">05 · Checklist de producción</span>
+    <h2>Archivos a exportar</h2>
+    <div class="table-scroll">
+    <table>
+      <tr><th>Entregable</th><th>Formatos</th><th>Uso</th></tr>
+      <tr><td><b>Maestros vectoriales</b></td><td>SVG + PDF: lockup H, lockup V, isotipo, reducción 24–48, mínimo ≤24 — cada uno en color, negativo, 1 tinta, grises</td><td>Fuente única de verdad; todo lo demás se exporta de aquí</td></tr>
+      <tr><td><b>PNG digitales</b></td><td>16 · 32 · 48 · 64 · 128 · 256 · 512 · 1024 px (fondo transparente), usando la variante correcta por rango</td><td>Web, documentos, plataformas</td></tr>
+      <tr><td><b>Favicon</b></td><td>favicon.ico multiresolución (16/32/48) con la versión mínima + apple-touch-icon 180 px</td><td>Web GrowVet + landing del webinar</td></tr>
+      <tr><td><b>Avatares</b></td><td>IG 320×320 (versión paper y versión navy) · WhatsApp Business 640×640</td><td>@growvet, WhatsApp de la agencia</td></tr>
+      <tr><td><b>App icon</b></td><td>1024×1024 maestro (variante sin arcos)</td><td>VetAI CRM cuando llegue</td></tr>
+      <tr><td><b>Plantillas</b></td><td>Portada de carrusel (estado A→B como recurso), slide maestra del webinar, firma de correo</td><td>Contenido de la Etapa 1</td></tr>
+      <tr><td><b>Firma animada</b></td><td>Lottie/MP4 4s: puntos viajan por los arcos y se asientan en la retícula (A→B)</td><td>Intro de reels y webinar</td></tr>
+    </table>
+    </div>
+  </section>
+
+  <!-- 06 DECISION -->
+  <section id="dec">
+    <span class="section-tag">06 · Confirmación final</span>
+    <h2>Para cerrar y producir</h2>
+    <div class="decision">
+      <h4>C1 · Lógica de color de los satélites</h4>
+      <p>Norte y Sur sage (procesos) · Oeste navy (estructura) · Este terracota (el paciente entra). Es la racionalización de la distribución que ya tenía tu versión — confirma y queda bloqueada como regla.</p>
+    </div>
+    <div class="decision">
+      <h4>C2 · Los dos estados</h4>
+      <p>Estado A (orbital) = único logo corporativo · Estado B (modular) = lenguaje gráfico del método. La animación A↔B como firma de movimiento. Si confirmas, el framework visual del Expediente (§06) se dibuja con el estado B — y con eso queda cerrada la fase "Framework visual" del roadmap, dejando libre el paso al nombre del método.</p>
+    </div>
+    <div class="decision">
+      <h4>C3 · Producción</h4>
+      <p>Con C1 y C2 confirmados, genero los SVG maestros finales de todas las variantes del checklist en un paquete listo para descargar y entregar a producción/impresión.</p>
+    </div>
+  </section>
+
+  <footer>
+    <p>GrowVet · Logo definitivo · Todos los gráficos de este documento son vectores reales con geometría verificada (simetría cardinal, arcos de 54°, radios constantes).</p>
+  </footer>
+
+</div>
+</body>
+</html>
