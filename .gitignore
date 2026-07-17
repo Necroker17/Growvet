@@ -1,0 +1,20 @@
+# Secretos y entorno
+.env
+.env.local
+.env*.local
+*.key
+*.pem
+
+# Dependencias (cuando arranque desarrollo de VetAI)
+node_modules/
+.next/
+dist/
+build/
+
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
