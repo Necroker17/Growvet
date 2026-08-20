@@ -43,6 +43,7 @@ Antecedente: **Veterinarios Conscientes (2023)**, archivado, pero su funnel (pri
 | `Identidad_Visual/` | Sistema de color, tipografía, kit de logo |
 | `business_plan/` | Modelo de negocio, pricing, prospectos |
 | `expediente/` | Dashboards HTML maestros (documento vivo visual — ver nota abajo) |
+| `.claude/skills/` | Skills que cualquier sesión de Claude Code carga sola al abrir este repo: `cerebro-ofertas` (frameworks de oferta, pricing y captación) y `stories-secuencias` (sistema de stories de Instagram) |
 
 ## Nota sobre los HTML del expediente
 

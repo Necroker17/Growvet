@@ -28,5 +28,12 @@ Hay una lista de 20 candidatos en espera. **Se elige solo después de cerrar el 
 
 ---
 
+## Propuesta abierta · Reestructuración de la oferta educativa
+Hay una propuesta sin confirmar para reemplazar el salto de gratis → USD 147 por cuatro talleres en vivo de USD 47 que se ensamblan en el bundle. Incluye cuatro decisiones operativas abiertas (fecha, plataforma de pago, días de producción, cupos). Detalle en `Oferta/propuesta_talleres.md`.
+
+Si se aprueba, afecta a `Oferta/escalera_de_ofertas.md`, `Oferta/workshop_147.md` y desbloquea D3.
+
+---
+
 ## Regla general
 Ninguna de estas decisiones se resuelve por defecto ni se asume — se confirma explícitamente con Gustavo antes de avanzar en las piezas que bloquea.
